@@ -32,7 +32,7 @@ latexmk demo        # LuaLaTeX via .latexmkrc; aux files in build/, PDF next to 
 latexmk -C demo     # clean
 ```
 
-Starting a new deck? Copy **`template.tex`**.
+Starting a new deck? Copy the preamble above and lift any page from `demo.tex`.
 
 Only want part of the look? Each sub-theme loads on its own: `\usecolortheme{pulito}`, `\usefonttheme{pulito}`, `\useinnertheme{pulito}`, `\useoutertheme{pulito}`.
 
@@ -41,7 +41,7 @@ Only want part of the look? Each sub-theme loads on its own: `\usecolortheme{pul
 - **LuaLaTeX** or XeLaTeX. The theme checks the engine at load time and stops with a clear message under pdfLaTeX. The colour theme alone also works with pdfLaTeX.
 - **[Inter](https://rsms.me/inter/)** as static `.otf` files (`Inter-Regular`, `-Italic`, `-Light`, `-ExtraLight`, `-SemiBold`, `-SemiBoldItalic`, `-Bold`). If they are missing, Pulito warns and falls back to the default sans font.
 - **Inconsolatazi4** (ships with TeX Live), plus `tikz`, `pifont`, `twemojis`, `tcolorbox`.
-- Demo and starter only: **[duckuments](https://ctan.org/pkg/duckuments)** for the sample images (`tlmgr install duckuments`).
+- Demo only: **[duckuments](https://ctan.org/pkg/duckuments)** for the sample images (`tlmgr install duckuments`).
 
 ## The toolkit
 
@@ -92,7 +92,6 @@ Each page's source is in `demo.tex`, marked by a `% Tn` comment.
 | `beamerouterthemepulito.sty` | margins, frame title, corner logo |
 | `beamerinnerthemepulito.sty` | lists, title page, building blocks |
 | `demo.tex` / `demo.pdf` | usage guide + template gallery |
-| `template.tex` | starter deck |
 | `.latexmkrc` | LuaLaTeX, aux files in `build/` |
 
 ## Good to know
