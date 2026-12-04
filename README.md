@@ -1,6 +1,8 @@
-# Pulito
+# Pulito 🤌
 
-**A clean Beamer theme.** *Pulito* (/puˈliːto/) is Italian for *clean*: tidy, essential, nothing out of place.
+**A Beamer theme that's actually clean and modern, all'italiana.**
+
+*Pulito* (/puˈliːto/) is Italian for *clean*: tidy, essential, nothing out of place.
 
 White canvas. Inter type in five weights. Gray ink, pastel accents, rounded corners. No header bars, no footers, no navigation clutter: your content, set with care, and a lot of whitespace.
 Pulito borrows from the Italian design tradition: few elements, chosen well, each doing one job properly.
