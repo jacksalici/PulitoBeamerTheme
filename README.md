@@ -137,6 +137,7 @@ Each page's source is in `demo.tex`, marked by a `% Tn` comment.
 | `beamerinnerthemepulito.sty` | lists, title page, building blocks |
 | `demo.tex` / `demo.pdf` | usage guide + template gallery |
 | `.latexmkrc` | LuaLaTeX, aux files in `build/` |
+| `LICENSE` | LPPL 1.3c |
 
 ## Good to know
 
@@ -145,5 +146,23 @@ Each page's source is in `demo.tex`, marked by a `% Tn` comment.
 - Font sizes are fixed (titles at 16 pt, title page at 30 pt) and do not scale with the class size option.
 - The `code` environment keeps a first line that starts with `#` or `\` intact (it uses `\NewTCBListing` with `!O{}`).
 - The sample images are the `duckuments` ducks: `page=N` picks one of 128 variants. Swap in your own photos.
+- Using `\emo` in your slides? The emoji are Twemoji graphics under CC BY 4.0, so credit them somewhere in your deck, e.g. *“Emoji: Twemoji by Twitter, Inc and other contributors, CC BY 4.0.”*
+
+## License
+
+Pulito is released under the [LaTeX Project Public License](https://www.latex-project.org/lppl.txt), version 1.3c or (at your option) any later version. See [`LICENSE`](LICENSE).
+Use it for any talk, commercial or not, with no credit required on your slides. You may also modify and redistribute it; the LPPL asks that a modified version clearly identifies itself as modified (renaming the files is the simplest way), so it can't be mistaken for Pulito.
+
+Copyright © 2026 Giacomo Salici. This work has the LPPL maintenance status *maintained*; the Current Maintainer is Giacomo Salici.
+
+## Credits
+
+Pulito stands on the shoulders of these, none of which is bundled in this repo:
+
+- **[Inter](https://rsms.me/inter/)** typeface by Rasmus Andersson (SIL Open Font License 1.1), via the [`inter`](https://ctan.org/pkg/inter) LaTeX package by Carl-Clemens Ebinger.
+- **[Inconsolata](https://ctan.org/pkg/inconsolata)** by Raph Levien, in Michael Sharpe's `zi4` version (SIL Open Font License 1.1).
+- **[Twemoji](https://github.com/twitter/twemoji)** graphics © Twitter, Inc and other contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via the [`twemojis`](https://ctan.org/pkg/twemojis) package by Jost Rossel. `demo.pdf` contains unmodified Twemoji graphics.
+- **[duckuments](https://ctan.org/pkg/duckuments)** by Jonathan P. Spratte (LPPL 1.3c): the sample ducks in the demo.
+- **[Beamer](https://ctan.org/pkg/beamer)**, **[PGF/TikZ](https://ctan.org/pkg/pgf)** and **[tcolorbox](https://ctan.org/pkg/tcolorbox)**, which do the heavy lifting.
 
 *Designed by hand / Fatto con cura.*
