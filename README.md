@@ -33,18 +33,37 @@ Pulito runs on **LuaLaTeX** (or XeLaTeX). The fonts come straight from CTAN, so 
 
 ### 2. The theme
 
-**Per project:** drop the five `beamer*themepulito.sty` files next to your `.tex`. Done.
+Pick the way that fits how you work.
 
-**Once, for every project:** put them in your personal TeX tree:
+**Everywhere on your machine** *(recommended)*: clone it straight into your personal TeX tree. Every deck you write can then just `\usetheme{pulito}`, and updating is one `git pull`.
 
 ```sh
-git clone <repo-url> pulito && cd pulito
-dest="$(kpsewhich -var-value TEXMFHOME)/tex/latex/pulito"
-mkdir -p "$dest" && cp beamer*themepulito.sty "$dest"
+git clone https://github.com/jacksalici/PulitoBeamerTheme.git \
+    "$(kpsewhich -var-value TEXMFHOME)/tex/latex/pulito"
 (cd ~ && kpsewhich beamerthemepulito.sty)   # prints the installed path: you're set
 ```
 
-**Overleaf:** upload the five `.sty` files to your project and set *Menu → Compiler → LuaLaTeX*.
+**Pinned inside a talk repo** *(reproducible, shareable)*: add Pulito as a git submodule, so the talk always builds with the exact theme version it was written with.
+
+```sh
+git submodule add https://github.com/jacksalici/PulitoBeamerTheme.git pulito
+```
+
+Then tell LaTeX where to look, with either line:
+
+```perl
+ensure_path('TEXINPUTS', './pulito//');   # in .latexmkrc, if you build with latexmk
+```
+
+```latex
+\makeatletter\def\input@path{{pulito/}}\makeatother   % first line of the .tex, works with any build tool
+```
+
+Collaborators clone with `git clone --recurse-submodules …` (a plain clone leaves `pulito/` empty). Upgrade with `git submodule update --remote pulito`.
+
+**Overleaf:** upload the five `beamer*themepulito.sty` files to your project and set *Menu → Compiler → LuaLaTeX*. If the project is synced with GitHub, vendor the theme with `git subtree add --prefix pulito https://github.com/jacksalici/PulitoBeamerTheme.git main --squash` plus the `\input@path` line above, since Overleaf works with plain files, not submodules.
+
+**Quick and dirty:** drop the five `.sty` files next to your `.tex`.
 
 ## Quick start
 
