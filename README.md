@@ -127,4 +127,4 @@ Each page's source is in `demo.tex`, marked by a `% Tn` comment.
 - The `code` environment keeps a first line that starts with `#` or `\` intact (it uses `\NewTCBListing` with `!O{}`).
 - The sample images are the `duckuments` ducks: `page=N` picks one of 128 variants. Swap in your own photos.
 
-*Fatto con cura.*
+*Designed by hand / Fatto con cura.*

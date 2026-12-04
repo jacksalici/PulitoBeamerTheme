@@ -18,8 +18,8 @@
   listing options={style=pulito, style=tex, basicstyle=\ttfamily\scriptsize\color{pulito-code}, #1},
   overlay={\node[anchor=north east, text=white, font=\bfseries] at ([shift={(-3mm,-1mm)}]frame.north east) {.tex};}}
 
-\title{Pulito:}
-\subtitle{clean \& modern, all'italiana \emo{pinched fingers}}
+\title{Pulito}
+\subtitle{clean \& modern Beamer theme}
 \institute{Usage guide \& template pages\\\textit{white canvas, Inter type, gray ink, pastel accents}}
 \author[Your Name]{Your Name\\\footnotesize\textit{you@example.org}}
 \titlegraphic{\includegraphics[height=12mm]{example-image-duck}}
@@ -27,7 +27,7 @@
 \begin{document}
 
 % T1 title page: \titlepage reads title, subtitle, institute, author, titlegraphic
-\begin{frame}[plain]\titlepage\tpl{T1 title page · [plain] + \textbackslash titlepage}\end{frame}
+\begin{frame}[plain]\titlepage\tpl{T1 title page - [plain] + \textbackslash titlepage}\end{frame}
 
 % T2 agenda: plain list, top-aligned (class option t)
 \begin{frame}{Agenda}
@@ -37,7 +37,7 @@
     \item Building blocks: the theme's macros
     \item Template pages: a gallery of ready-made layouts
   \end{itemize}
-  \tpl{T2 list · \textbackslash begin\{frame\}\{Title\} + itemize}
+  \tpl{T2 list - \textbackslash begin\{frame\}\{Title\} + itemize}
 \end{frame}
 
 % ===== Part 1: setup =====
@@ -218,7 +218,7 @@ Ciao \emo{waving hand}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g
       {\fontsize{13}{16}\selectfont\light Clean\\does not mean \textbf{empty}:\\every element\\\textbf{earns its place.}\par}
     \column{.36\textwidth}\placeholder{52mm}{78mm}
   \end{columns}
-  \tpl{T3 statement · [c] + \textbackslash coltitle + \textbackslash placeholder}
+  \tpl{T3 statement - [c] + \textbackslash coltitle + \textbackslash placeholder}
 \end{frame}
 
 % T4 text + card: bullets on the left, portrait image on the right
@@ -238,13 +238,13 @@ Ciao \emo{waving hand}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g
       \end{itemize}
     \column{.36\textwidth}\card[height=78mm, page=8]{example-image-duck-portrait}
   \end{columns}
-  \tpl{T4 text + card · [c] + \textbackslash coltitle + \textbackslash card}
+  \tpl{T4 text + card - [c] + \textbackslash coltitle + \textbackslash card}
 \end{frame}
 
 % T5 triptych: three cards, no title
 \begin{frame}[c]
   \centering\card[width=.31\linewidth, page=9]{example-image-duck}\hfill\card[width=.31\linewidth, page=12]{example-image-duck}\hfill\card[width=.31\linewidth, page=13]{example-image-duck}
-  \tpl{T5 triptych · [c] + 3 × \textbackslash card[width=.31\textbackslash linewidth]}
+  \tpl{T5 triptych - [c] + 3 × \textbackslash card[width=.31\textbackslash linewidth]}
 \end{frame}
 
 % T6 definition: one sentence, then a full-width formula box centred by \vfill
@@ -255,7 +255,7 @@ Ciao \emo{waving hand}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g
     \Large$F_0 = 0, \quad F_1 = 1, \qquad F_n = F_{n-1} + F_{n-2}$
   \end{graybox}
   \vfill
-  \tpl{T6 definition · \textbackslash vfill + full-width graybox[height=25mm]}
+  \tpl{T6 definition - \textbackslash vfill + full-width graybox[height=25mm]}
 \end{frame}
 
 % T7 text + side box: accent subtitle, bullets, tall explanatory box
@@ -275,7 +275,7 @@ Ciao \emo{waving hand}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g
         $\varphi \approx 1.618$
       \end{graybox}
   \end{columns}
-  \tpl{T7 text + side box · \textbackslash coltitle\{\}\{\textbackslash color\{pulito-violet\}..\} + graybox[height=80mm]}
+  \tpl{T7 text + side box - \textbackslash coltitle\{\}\{\textbackslash color\{pulito-violet\}..\} + graybox[height=80mm]}
 \end{frame}
 
 % T8 figure build-up: overlays swap the caption and the image in place
@@ -284,7 +284,7 @@ Ciao \emo{waving hand}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g
   \par\vspace{2mm}\centering
   \includegraphics<1>[height=54mm, page=10]{example-image-duck}%
   \includegraphics<2>[height=54mm, page=15]{example-image-duck}
-  \tpl{T8 figure build-up · \textbackslash only<n> + \textbackslash includegraphics<n>}
+  \tpl{T8 figure build-up - \textbackslash only<n> + \textbackslash includegraphics<n>}
 \end{frame}
 
 % T9 part divider: \partframe builds the whole frame and starts a \section
@@ -309,7 +309,7 @@ Ciao \emo{waving hand}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g
     \draw[->] (x) -- (sc);
     \draw[->] (sc) -- (an);
   \end{tikzpicture}
-  \tpl{T10 diagram · tikz, fill=pulito-lilac/azure/rose}
+  \tpl{T10 diagram - tikz, fill=pulito-lilac/azure/rose}
 \end{frame}
 
 % T11 code: short intro line, listing with highlighted names
@@ -329,7 +329,7 @@ ratio = fib(21) / fib(20)    # 1.6180..., close to the golden ratio
 \begin{code}[language=bash]
 latexmk demo
 \end{code}
-  \tpl{T11 code · [fragile] + code + \textbackslash lstset\{emph=..\} + \textbackslash codetag}
+  \tpl{T11 code - [fragile] + code + \textbackslash lstset\{emph=..\} + \textbackslash codetag}
 \end{frame}
 
 % T12 text + corner logo: links, emoji bullets, logo bottom-right
@@ -339,7 +339,7 @@ latexmk demo
   \emo{backhand index pointing right} \href{https://ctan.org/pkg/beamer}{\underline{\textit{ctan.org/pkg/beamer}}}\\
   \emo{backhand index pointing right} \href{https://ctan.org/pkg/duckuments}{\underline{\textit{ctan.org/pkg/duckuments}}}
   \cornerlogo{example-image-duck}
-  \tpl{T12 text + corner logo · \textbackslash href + \textbackslash emo + \textbackslash cornerlogo}
+  \tpl{T12 text + corner logo - \textbackslash href + \textbackslash emo + \textbackslash cornerlogo}
 \end{frame}
 
 % T13 closing: plain frame laid out like the title page
@@ -348,7 +348,7 @@ latexmk demo
   \vfill\hspace*{5mm}\begin{minipage}[b]{.5\linewidth}
     \textbf{Feel free to reach me!} \emo{waving hand}\\\footnotesize\textit{you@example.org}
   \end{minipage}\hfill\includegraphics[height=12mm]{example-image-duck}\hspace*{7mm}\par\vspace*{5mm}
-  \tpl{T13 closing · [plain], \textbackslash xlight 28pt}
+  \tpl{T13 closing - [plain], \textbackslash xlight 28pt}
 \end{frame}
 
 \end{document}
