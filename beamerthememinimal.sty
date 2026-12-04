@@ -80,10 +80,10 @@
 \NewTCBListing{code}{ !O{} }{enhanced, listing only, colback=paper, colframe=paper,
   boxrule=0pt, arc=4mm, left=4mm, top=2mm, bottom=2mm, listing options={style=minimal, #1},
   overlay={\node[anchor=north east, text=white, font=\bfseries] at ([shift={(-3mm,-1mm)}]frame.north east) {\codetag};}}
-% \partframe{Part n}{title}{image}: section divider
-\newcommand\partframe[3]{\begin{frame}[c]\begin{columns}[c]
-  \column{.4\textwidth}{\fontsize{20}{24}\selectfont\light #1\par\fontsize{22}{26}\selectfont\heavy #2\par}
-  \column{.55\textwidth}\card[width=\linewidth]{#3}\end{columns}\end{frame}}
+% \partframe[graphics opts]{Part n}{title}{image}: section divider
+\newcommand\partframe[4][]{\begin{frame}[c]\begin{columns}[c]
+  \column{.4\textwidth}{\fontsize{20}{24}\selectfont\light #2\par\fontsize{22}{26}\selectfont\heavy #3\par}
+  \column{.55\textwidth}\card[width=\linewidth, #1]{#4}\end{columns}\end{frame}}
 % \coltitle{title}{subtitle}: frame title set inside a column (text beside a tall card)
 \newcommand\coltitle[2]{{\usebeamerfont{frametitle}#1\par}{\usebeamerfont{framesubtitle}#2\par}\vspace{4mm}}
 % \cornerlogo[height]{file}: logo pinned to the bottom-right corner

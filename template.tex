@@ -1,13 +1,13 @@
 % Starter deck for the minimal theme: copy, rename, fill in. Build: latexmk template (LuaLaTeX via .latexmkrc).
 \documentclass[aspectratio=169, 11pt, t]{beamer}
 \usetheme{minimal}
-\graphicspath{{img/}}
+\graphicspath{{img/}}  % your images; the ducks come from the duckuments package
 
 \title{Talk title:}
 \subtitle{a lighter subtitle}
 \institute{Event or course\\\textit{Affiliation}}
 \author[Your Name]{Your Name\\\footnotesize\textit{you@example.org}}
-\titlegraphic{\includegraphics[height=12mm]{logo}}
+\titlegraphic{\includegraphics[height=12mm]{example-image-duck}}
 
 \begin{document}
 
@@ -20,7 +20,7 @@
   \end{itemize}
 \end{frame}
 
-\partframe{Part 1}{First topic}{cover-azure}
+\partframe[page=5]{Part 1}{First topic}{example-image-duck}
 
 % text beside a tall card: swap \placeholder for \card[height=78mm]{file} once the image exists
 \begin{frame}[c]
@@ -56,7 +56,7 @@ model.fit(train_data)
   \vspace*{22mm}\hspace*{5mm}{\fontsize{28}{33}\selectfont\xlight Thank you for\\[1mm]\hspace*{5mm}your attention!\par}
   \vfill\hspace*{5mm}\begin{minipage}[b]{.5\linewidth}
     \textbf{Feel free to reach me!} \emo{waving hand}\\\footnotesize\textit{you@example.org}
-  \end{minipage}\hfill\includegraphics[height=12mm]{logo}\hspace*{7mm}\par\vspace*{5mm}
+  \end{minipage}\hfill\includegraphics[height=12mm]{example-image-duck}\hspace*{7mm}\par\vspace*{5mm}
 \end{frame}
 
 \end{document}

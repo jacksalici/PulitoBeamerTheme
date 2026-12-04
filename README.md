@@ -8,9 +8,7 @@ Extracted from the *Time Series Analysis: an IoT-oriented overview* lecture slid
 | `beamerthememinimal.sty` | the theme |
 | `demo.tex` → `demo.pdf` | usage guide + gallery of 13 template pages (each labelled in its footer) |
 | `template.tex` | bare starter deck to copy |
-| `img/` | neutral sample images used by the demo and the starter |
-| `tools/make_samples.py` | regenerates `img/` (matplotlib + numpy, fixed seeds) |
-| `.latexmkrc` | makes `latexmk` build with LuaLaTeX |
+| `.latexmkrc` | makes `latexmk` build with LuaLaTeX, aux files in `build/` |
 
 ## Requirements
 
@@ -18,6 +16,7 @@ Extracted from the *Time Series Analysis: an IoT-oriented overview* lecture slid
 - **Inter** installed as `.otf` files named `Inter-Regular`, `-Italic`, `-Light`, `-ExtraLight`, `-SemiBold`, `-SemiBoldItalic`, `-Bold` ([rsms.me/inter](https://rsms.me/inter/))
 - **Inconsolatazi4** (ships with TeX Live)
 - Packages: `tikz`, `pifont`, `twemojis`, `tcolorbox` (with `skins`, `listings`)
+- Demo and starter only: [`duckuments`](https://ctan.org/pkg/duckuments) for the sample images (`tlmgr install duckuments`)
 
 ## Usage
 
@@ -35,7 +34,7 @@ Put `beamerthememinimal.sty` next to your `.tex` (or in `$(kpsewhich -var-value 
 \titlegraphic{\includegraphics[height=12mm]{logo}}
 ```
 
-Build with `latexmk demo` (or `latexmk template`); `.latexmkrc` selects LuaLaTeX. Start a new deck from `template.tex`.
+Build with `latexmk demo` (or `latexmk template`): `.latexmkrc` selects LuaLaTeX, writes aux files to `build/` and the PDF next to the source. Clean with `latexmk -C`. Start a new deck from `template.tex`.
 
 ### Building blocks
 
@@ -45,7 +44,7 @@ Build with `latexmk demo` (or `latexmk template`); `.latexmkrc` selects LuaLaTeX
 | `\placeholder{w}{h}` | empty rounded card with a ghost “?” |
 | `graybox[tcb opts]` | rounded, centred box for formulas and definitions |
 | `code[listing opts]` | Python listing in a gray box tagged `\codetag` (default `.py`); needs a `[fragile]` frame |
-| `\partframe{kicker}{title}{file}` | complete section-divider frame (use outside a frame) |
+| `\partframe[opts]{kicker}{title}{file}` | complete section-divider frame (use outside a frame); `opts` go to `\card` |
 | `\coltitle{title}{subtitle}` | frame title set inside a column, beside a tall card |
 | `\cornerlogo[h]{file}` | logo pinned to the bottom-right corner (default 8 mm) |
 | `\emo{name}` | text-sized Twemoji, e.g. `\emo{beer mug}` |
@@ -79,4 +78,4 @@ The source of each page is in `demo.tex`, marked by a `% Tn` comment.
 
 - Frame options: default `[t]` (from the class option), `[c]` for column layouts, `[plain]` for title/closing, `[fragile]` for code.
 - `code` is declared with `\NewTCBListing{code}{ !O{} }` so a first line starting with `#` or `\` is kept (a plain `[1][]` optional argument would swallow it).
-- Sample images are synthetic; replace them with your own.
+- Sample images are the `duckuments` example ducks: `example-image-duck` (landscape) and `example-image-duck-portrait`, each with 128 variants chosen by `page=N`, e.g. `\card[height=78mm, page=8]{example-image-duck-portrait}`. Replace them with your own.

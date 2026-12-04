@@ -1,17 +1,6 @@
-# LaTeX build output
-*.aux
-*.log
-*.nav
-*.out
-*.snm
-*.toc
-*.vrb
-*.fls
-*.fdb_latexmk
-*.listing
-*.synctex.gz
+# LaTeX aux files (latexmk writes them here, see .latexmkrc)
+build/
 # PDFs are built from source; demo.pdf is kept as the browsable guide
 *.pdf
 !demo.pdf
 .DS_Store
-__pycache__/

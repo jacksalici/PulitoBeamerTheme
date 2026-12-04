@@ -1,9 +1,9 @@
 % Usage guide and template-page gallery for the minimal theme. Build: latexmk demo (LuaLaTeX via .latexmkrc).
+% Sample images are the duckuments example ducks: page=N picks one of 128 variants.
 \documentclass[aspectratio=169, 11pt, t]{beamer}
 \usetheme{minimal}
 \usetikzlibrary{arrows.meta}
 \usepackage{array}  % ragged-right table cells
-\graphicspath{{img/}}
 
 % --- demo-only helpers (not part of the theme) ---
 \newcommand\cs[1]{\texttt{\textbackslash#1}}  % typeset a macro name
@@ -22,7 +22,7 @@
 \subtitle{a beamer theme}
 \institute{Usage guide \& template pages\\\textit{white canvas, Inter type, gray ink, pastel accents}}
 \author[Your Name]{Your Name\\\footnotesize\textit{you@example.org}}
-\titlegraphic{\includegraphics[height=12mm]{logo}}
+\titlegraphic{\includegraphics[height=12mm]{example-image-duck}}
 
 \begin{document}
 
@@ -41,7 +41,7 @@
 \end{frame}
 
 % ===== Part 1: setup =====
-\partframe{Part 1}{Setup}{cover-azure}
+\partframe[page=5]{Part 1}{Setup}{example-image-duck}
 
 \begin{frame}{Setup}{Requirements}
   \begin{itemize}
@@ -52,7 +52,8 @@
         \item \textbf{Inconsolatazi4} for code (ships with \TeX\ Live)
       \end{itemize}
     \item Packages: \texttt{tikz}, \texttt{pifont}, \texttt{twemojis}, \texttt{tcolorbox} (\texttt{skins}, \texttt{listings})
-    \item Build with \texttt{latexmk}: the bundled \texttt{.latexmkrc} sets \texttt{\$pdf\_mode = 4} (LuaLaTeX)
+    \item Demo images: \texttt{duckuments} (\texttt{example-image-duck}, \texttt{-portrait})
+    \item Build with \texttt{latexmk}: the bundled \texttt{.latexmkrc} selects LuaLaTeX and puts aux files in \texttt{build/}
   \end{itemize}
 \end{frame}
 
@@ -114,16 +115,16 @@
 \end{frame}
 
 % ===== Part 2: building blocks =====
-\partframe{Part 2}{Building\\blocks}{cover-lilac}
+\partframe[page=4]{Part 2}{Building\\blocks}{example-image-duck}
 
 \begin{frame}{Building blocks}{Reference}
   \footnotesize\renewcommand\arraystretch{1.3}
-  \begin{tabular}{@{}>{\raggedright}p{.38\linewidth}>{\raggedright\arraybackslash}p{.58\linewidth}@{}}
+  \begin{tabular}{@{}>{\raggedright}p{.43\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}@{}}
     \cs{card}\texttt{[opts]\{file\}}            & image with rounded corners; \texttt{opts} go to \cs{includegraphics} \\
     \cs{placeholder}\texttt{\{w\}\{h\}}         & empty rounded card with a ghost ``?'' \\
     \texttt{graybox}\texttt{[tcb opts]}         & rounded, centred box for formulas and definitions \\
     \texttt{code}\texttt{[listing opts]}        & Python listing in a gray box, tagged with \cs{codetag} \\
-    \cs{partframe}\texttt{\{kicker\}\{title\}\{file\}} & full section-divider frame \\
+    \cs{partframe}\texttt{[opts]\{kicker\}\{title\}\{file\}} & full section-divider frame \\
     \cs{coltitle}\texttt{\{title\}\{subtitle\}} & frame title typeset inside a column \\
     \cs{cornerlogo}\texttt{[h]\{file\}}         & logo pinned bottom-right (default height 8\,mm) \\
     \cs{emo}\texttt{\{name\}}                   & text-sized Twemoji, e.g.\ \cs{emo}\texttt{\{beer mug\}} \emo{beer mug} \\
@@ -133,16 +134,16 @@
 
 \begin{frame}[fragile]{Building blocks}{Cards and placeholders}
   \begin{columns}[T]  % T: align box tops, not baselines
-    \column{.5\textwidth}
+    \column{.6\textwidth}
 \begin{snippet}
-% image with 3mm rounded corners
-\card[height=40mm]{tile-azure}
+% rounded image; page= picks a duck
+\card[height=40mm, page=2]{example-image-duck-portrait}
 % stand-in while the image is missing
-\placeholder{26mm}{40mm}
+\placeholder{22mm}{40mm}
 \end{snippet}
       \smallskip\small\light Size it with \cs{includegraphics} keys: \texttt{width}, \texttt{height}, \texttt{trim}\dots
-    \column{.45\textwidth}\centering
-      \card[height=40mm]{tile-azure}\hfill\placeholder{26mm}{40mm}
+    \column{.35\textwidth}\centering
+      \card[height=40mm, page=2]{example-image-duck-portrait}\hfill\placeholder{22mm}{40mm}
   \end{columns}
 \end{frame}
 
@@ -192,21 +193,21 @@ pred = model.predict(12)
 
 \begin{frame}[fragile]{Building blocks}{Layout helpers}
 \begin{snippet}
-\partframe{Part 1}{TS Forecasting}{cover}  % own frame: use outside any frame
+\partframe[page=5]{Part 1}{Forecasting}{example-image-duck}  % own frame
 
 \begin{frame}[c]\begin{columns}[c]          % title inside a column, beside a tall card
   \column{.58\textwidth}\coltitle{Why?}{optional subtitle} ...
   \column{.36\textwidth}\card[height=78mm]{photo}
 \end{columns}
 
-\cornerlogo[18mm]{logo}                        % anywhere in a frame
+\cornerlogo[18mm]{example-image-duck}          % anywhere in a frame
 Cheers \emo{beer mug}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g. \emo{1fae0}
 \end{snippet}
-  \cornerlogo{logo}
+  \cornerlogo{example-image-duck}
 \end{frame}
 
 % ===== Part 3: template pages =====
-\partframe{Part 3}{Template\\pages}{cover-rose}
+\partframe[page=14]{Part 3}{Template\\pages}{example-image-duck}
 
 % T3 statement: one big light sentence beside a tall card
 \begin{frame}[c]
@@ -234,14 +235,14 @@ Cheers \emo{beer mug}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g.
         \item Identify drift or failure
         \item Real-time alerts
       \end{itemize}
-    \column{.36\textwidth}\card[height=78mm]{tile-lilac}
+    \column{.36\textwidth}\card[height=78mm, page=8]{example-image-duck-portrait}
   \end{columns}
   \tpl{T4 text + card · [c] + \textbackslash coltitle + \textbackslash card}
 \end{frame}
 
 % T5 triptych: three cards, no title
 \begin{frame}[c]
-  \centering\card[width=.31\linewidth]{tile-lilac}\hfill\card[width=.31\linewidth]{tile-azure}\hfill\card[width=.31\linewidth]{tile-rose}
+  \centering\card[width=.31\linewidth, page=9]{example-image-duck}\hfill\card[width=.31\linewidth, page=12]{example-image-duck}\hfill\card[width=.31\linewidth, page=13]{example-image-duck}
   \tpl{T5 triptych · [c] + 3 × \textbackslash card[width=.31\textbackslash linewidth]}
 \end{frame}
 
@@ -278,16 +279,16 @@ Cheers \emo{beer mug}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g.
 \end{frame}
 
 % T8 figure build-up: overlays swap the caption and the image in place
-\begin{frame}{What is a time series?}
-  A synthetic monthly series.\only<2>{ With its \textbf{\color{stats}trend}.}
+\begin{frame}{A figure, step by step}
+  One duck.\only<2>{ Then \textbf{\color{stats}another duck}, in the same place.}
   \par\vspace{2mm}\centering
-  \includegraphics<1>[width=.95\linewidth]{series}%
-  \includegraphics<2>[width=.95\linewidth]{series-trend}
+  \includegraphics<1>[height=54mm, page=10]{example-image-duck}%
+  \includegraphics<2>[height=54mm, page=15]{example-image-duck}
   \tpl{T8 figure build-up · \textbackslash only<n> + \textbackslash includegraphics<n>}
 \end{frame}
 
 % T9 part divider: \partframe builds the whole frame
-\partframe{Part 2}{TS Anomaly\\Detection}{cover-azure}
+\partframe[page=7]{Part 2}{TS Anomaly\\Detection}{example-image-duck}
 
 % T10 diagram: TikZ boxes in pastel fills, mm grid for easy placement
 \begin{frame}{TS anomaly detection}{A less basic idea}
@@ -335,7 +336,7 @@ pip install sktime
   For those interested:\par\medskip
   \emo{backhand index pointing right} \href{https://www.sktime.net}{\underline{\textit{sktime.net}}}\\
   \emo{backhand index pointing right} \href{https://ctan.org/pkg/beamer}{\underline{\textit{ctan.org/pkg/beamer}}}
-  \cornerlogo{logo}
+  \cornerlogo{example-image-duck}
   \tpl{T12 text + corner logo · \textbackslash href + \textbackslash emo + \textbackslash cornerlogo}
 \end{frame}
 
@@ -344,7 +345,7 @@ pip install sktime
   \vspace*{22mm}\hspace*{5mm}{\fontsize{28}{33}\selectfont\xlight Thank you for\\[1mm]\hspace*{5mm}your attention!\par}
   \vfill\hspace*{5mm}\begin{minipage}[b]{.5\linewidth}
     \textbf{Feel free to reach me!} \emo{waving hand}\\\footnotesize\textit{you@example.org}
-  \end{minipage}\hfill\includegraphics[height=12mm]{logo}\hspace*{7mm}\par\vspace*{5mm}
+  \end{minipage}\hfill\includegraphics[height=12mm]{example-image-duck}\hspace*{7mm}\par\vspace*{5mm}
   \tpl{T13 closing · [plain], \textbackslash xlight 28pt}
 \end{frame}
 
