@@ -11,10 +11,40 @@ Pulito borrows from the Italian design tradition: few elements, chosen well, eac
 
 ## Why Pulito
 
-- **Typography first.** Inter from ExtraLight to Bold, hierarchy built from weight rather than boxes. Math in serif, code in Inconsolata.
+- **Typography first.** Inter from ExtraLight to Bold, hierarchy built from weight rather than boxes. Math in serif, code in Inconsolata. Both fonts come from TeX Live: no font installer needed.
 - **Calm colour.** Gray ink on white, six accents for when something matters, three pastels for diagrams. Every colour is namespaced `pulito-*`, so nothing clashes with your packages.
 - **Building blocks, not boilerplate.** Rounded image cards, formula boxes, code boxes, section dividers, column titles, corner logos and emoji, each one macro away.
 - **Proper Beamer.** Split into colour, font, inner and outer themes, uses named templates, and only applies in `presentation` mode. Dividers are real `\section`s, so they show up in the PDF outline and in `\tableofcontents`.
+
+## Install
+
+### 1. The TeX side
+
+Pulito runs on **LuaLaTeX** (or XeLaTeX). The fonts come straight from CTAN, so there's nothing to install system-wide: Inter from the [`inter`](https://ctan.org/pkg/inter) package, Inconsolata from [`inconsolata`](https://ctan.org/pkg/inconsolata).
+
+- **Full TeX Live / MacTeX:** you already have everything.
+- **TinyTeX, BasicTeX or a smaller scheme:** grab the extras in one go:
+
+  ```sh
+  tlmgr install beamer fontspec inter inconsolata xkeyval tcolorbox tikzfill environ trimspaces \
+                listings twemojis psnfss zapfding symbol
+  tlmgr install duckuments   # only to build the demo
+  ```
+
+### 2. The theme
+
+**Per project:** drop the five `beamer*themepulito.sty` files next to your `.tex`. Done.
+
+**Once, for every project:** put them in your personal TeX tree:
+
+```sh
+git clone <repo-url> pulito && cd pulito
+dest="$(kpsewhich -var-value TEXMFHOME)/tex/latex/pulito"
+mkdir -p "$dest" && cp beamer*themepulito.sty "$dest"
+(cd ~ && kpsewhich beamerthemepulito.sty)   # prints the installed path: you're set
+```
+
+**Overleaf:** upload the five `.sty` files to your project and set *Menu → Compiler → LuaLaTeX*.
 
 ## Quick start
 
@@ -37,13 +67,6 @@ latexmk -C demo     # clean
 Starting a new deck? Copy the preamble above and lift any page from `demo.tex`.
 
 Only want part of the look? Each sub-theme loads on its own: `\usecolortheme{pulito}`, `\usefonttheme{pulito}`, `\useinnertheme{pulito}`, `\useoutertheme{pulito}`.
-
-## Requirements
-
-- **LuaLaTeX** or XeLaTeX. The theme checks the engine at load time and stops with a clear message under pdfLaTeX. The colour theme alone also works with pdfLaTeX.
-- **[Inter](https://rsms.me/inter/)** as static `.otf` files (`Inter-Regular`, `-Italic`, `-Light`, `-ExtraLight`, `-SemiBold`, `-SemiBoldItalic`, `-Bold`). If they are missing, Pulito warns and falls back to the default sans font.
-- **Inconsolatazi4** (ships with TeX Live), plus `tikz`, `pifont`, `twemojis`, `tcolorbox`.
-- Demo only: **[duckuments](https://ctan.org/pkg/duckuments)** for the sample images (`tlmgr install duckuments`).
 
 ## The toolkit
 
@@ -90,7 +113,7 @@ Each page's source is in `demo.tex`, marked by a `% Tn` comment.
 |---|---|
 | `beamerthemepulito.sty` | entry point: checks the engine, loads the four parts |
 | `beamercolorthemepulito.sty` | palette and Beamer colours |
-| `beamerfontthemepulito.sty` | Inter, Inconsolata, weight switches, title fonts |
+| `beamerfontthemepulito.sty` | Inter (`inter` package), Inconsolata, weight switches, title fonts |
 | `beamerouterthemepulito.sty` | margins, frame title, corner logo |
 | `beamerinnerthemepulito.sty` | lists, title page, building blocks |
 | `demo.tex` / `demo.pdf` | usage guide + template gallery |
@@ -98,6 +121,7 @@ Each page's source is in `demo.tex`, marked by a `% Tn` comment.
 
 ## Good to know
 
+- Under pdfLaTeX the theme stops right away with “LuaTeX or XeTeX is required”. The colour theme alone also works with pdfLaTeX.
 - Pulito's look applies in `presentation` mode only. In `beamerarticle` handouts, the macros are not defined.
 - Font sizes are fixed (titles at 16 pt, title page at 30 pt) and do not scale with the class size option.
 - The `code` environment keeps a first line that starts with `#` or `\` intact (it uses `\NewTCBListing` with `!O{}`).
