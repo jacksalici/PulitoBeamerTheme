@@ -71,7 +71,7 @@ Accent a subtitle with `\begin{frame}{Results:}{\color{pulito-red}first experime
 | T3 | statement | `[c]` + `\coltitle` + big `\light` text + `\placeholder` |
 | T4 | text + card | `[c]` + `\coltitle` + `\card[height=78mm]` |
 | T5 | triptych | three `\card[width=.31\linewidth]` |
-| T6 | definition | sentence + `\vfill` + wide `graybox` |
+| T6 | definition | sentence + `\vfill` + full-width `graybox` |
 | T7 | text + side box | accent subtitle + tall `graybox` |
 | T8 | figure build-up | `\only<n>` + `\includegraphics<n>` |
 | T9 | section divider | `\partframe` |

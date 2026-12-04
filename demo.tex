@@ -247,15 +247,15 @@ Ciao \emo{waving hand}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g
   \tpl{T5 triptych · [c] + 3 × \textbackslash card[width=.31\textbackslash linewidth]}
 \end{frame}
 
-% T6 definition: one sentence, then a wide formula box centred by \vfill
+% T6 definition: one sentence, then a full-width formula box centred by \vfill
 \begin{frame}{The Fibonacci sequence}
   Each term is the \textbf{sum} of the two \textbf{preceding} ones.
   \vfill
-  \begin{graybox}[width=.85\linewidth, height=25mm]
+  \begin{graybox}[height=25mm]  % full text width, like the code box
     \Large$F_0 = 0, \quad F_1 = 1, \qquad F_n = F_{n-1} + F_{n-2}$
   \end{graybox}
   \vfill
-  \tpl{T6 definition · \textbackslash vfill + graybox[width=.85\textbackslash linewidth]}
+  \tpl{T6 definition · \textbackslash vfill + full-width graybox[height=25mm]}
 \end{frame}
 
 % T7 text + side box: accent subtitle, bullets, tall explanatory box
