@@ -1,0 +1,19 @@
+% Pulito outer theme: no chrome, generous margins, title block at the top, logo in the corner.
+\ProvidesPackage{beamerouterthemepulito}[2026/12/04 v1.0 Pulito outer theme]
+\mode<presentation>
+\RequirePackage{tikz}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=7mm, text margin right=7mm}
+
+% named template, so users can still switch back with \setbeamertemplate{frametitle}[default]
+\defbeamertemplate{frametitle}{pulito}{\vspace*{5mm}%
+  {\usebeamerfont{frametitle}\insertframetitle\par}%
+  {\usebeamerfont{framesubtitle}\insertframesubtitle\par}\vspace{1mm}}
+\setbeamertemplate{frametitle}[pulito]
+
+% \cornerlogo[height]{file}: logo pinned to the bottom-right corner (needs two runs)
+\newcommand\cornerlogo[2][8mm]{\tikz[remember picture, overlay]\node[anchor=south east]
+  at ([shift={(-7mm,5mm)}]current page.south east) {\includegraphics[height=#1]{#2}};}
+
+\mode<all>

@@ -1,0 +1,28 @@
+% Pulito colour theme: gray ink on white, six accents, three pastel fills. Names are prefixed to avoid clashes.
+\ProvidesPackage{beamercolorthemepulito}[2026/12/04 v1.0 Pulito colour theme]
+\mode<presentation>
+
+% --- neutrals ---
+\definecolor{pulito-ink}{HTML}{333333}    % text
+\definecolor{pulito-paper}{HTML}{EFEFEF}  % rounded boxes
+\definecolor{pulito-faint}{HTML}{D9D9D9}  % de-emphasised labels, arrows
+\definecolor{pulito-code}{HTML}{5C6166}   % listings
+\definecolor{pulito-link}{HTML}{6FA8DC}   % hyperlinks
+% --- accents: subtitles, highlights, one per idea ---
+\definecolor{pulito-red}{HTML}{E06666}
+\definecolor{pulito-green}{HTML}{6AA84F}
+\definecolor{pulito-blue}{HTML}{3D85C6}
+\definecolor{pulito-violet}{HTML}{8E7CC3}
+\definecolor{pulito-yellow}{HTML}{F1C232}
+\definecolor{pulito-orange}{HTML}{F6B26B}
+% --- pastel fills: diagrams ---
+\definecolor{pulito-lilac}{HTML}{D9D2E9}
+\definecolor{pulito-azure}{HTML}{9FC5E8}
+\definecolor{pulito-rose}{HTML}{F4CCCC}
+
+\setbeamercolor{normal text}{fg=pulito-ink, bg=white}
+\setbeamercolor{structure}{fg=pulito-ink}
+\setbeamercolor{alerted text}{fg=pulito-red}
+\hypersetup{colorlinks, urlcolor=pulito-link, linkcolor=pulito-ink}
+
+\mode<all>

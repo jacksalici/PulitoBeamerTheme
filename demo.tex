@@ -1,7 +1,7 @@
-% Usage guide and template-page gallery for the minimal theme. Build: latexmk demo (LuaLaTeX via .latexmkrc).
+% Usage guide and template-page gallery for the Pulito theme. Build: latexmk demo (LuaLaTeX via .latexmkrc).
 % Sample images are the duckuments example ducks: page=N picks one of 128 variants.
 \documentclass[aspectratio=169, 11pt, t]{beamer}
-\usetheme{minimal}
+\usetheme{pulito}
 \usetikzlibrary{arrows.meta}
 \usepackage{array}  % ragged-right table cells
 
@@ -11,15 +11,15 @@
 \newcommand\tpl[1]{\tikz[remember picture, overlay]\node[anchor=south west, text=black!35,
   font=\scriptsize\ttfamily] at ([shift={(7mm,3mm)}]current page.south west) {#1};}
 % snippet: LaTeX source in the same graybox look as the theme's code box, tagged .tex
-\lstdefinestyle{tex}{language={[LaTeX]TeX}, texcsstyle=*\color{sky}, commentstyle=\color{ml},
+\lstdefinestyle{tex}{language={[LaTeX]TeX}, texcsstyle=*\color{pulito-blue}, commentstyle=\color{pulito-green},
   moretexcs={card,placeholder,partframe,coltitle,cornerlogo,emo,light,xlight,heavy,usetheme}}
-\NewTCBListing{snippet}{ !O{} }{enhanced, listing only, colback=paper, colframe=paper, boxrule=0pt,
+\NewTCBListing{snippet}{ !O{} }{enhanced, listing only, colback=pulito-paper, colframe=pulito-paper, boxrule=0pt,
   arc=4mm, left=3mm, top=1mm, bottom=1mm,
-  listing options={style=minimal, style=tex, basicstyle=\ttfamily\scriptsize\color{code}, #1},
+  listing options={style=pulito, style=tex, basicstyle=\ttfamily\scriptsize\color{pulito-code}, #1},
   overlay={\node[anchor=north east, text=white, font=\bfseries] at ([shift={(-3mm,-1mm)}]frame.north east) {.tex};}}
 
-\title{Minimal:}
-\subtitle{a beamer theme}
+\title{Pulito:}
+\subtitle{a clean beamer theme}
 \institute{Usage guide \& template pages\\\textit{white canvas, Inter type, gray ink, pastel accents}}
 \author[Your Name]{Your Name\\\footnotesize\textit{you@example.org}}
 \titlegraphic{\includegraphics[height=12mm]{example-image-duck}}
@@ -45,7 +45,7 @@
 
 \begin{frame}{Setup}{Requirements}
   \begin{itemize}
-    \item \textbf{LuaLaTeX} (or XeLaTeX): the theme loads \texttt{fontspec}
+    \item \textbf{LuaLaTeX} or XeLaTeX: checked at load time, the theme uses \texttt{fontspec}
     \item Fonts
       \begin{itemize}
         \item \textbf{Inter}, as \texttt{.otf}: Regular, Italic, Light, ExtraLight, SemiBold, SemiBoldItalic, Bold
@@ -58,16 +58,16 @@
 \end{frame}
 
 \begin{frame}[fragile]{Setup}{Preamble}
-  Put \texttt{beamerthememinimal.sty} next to your \texttt{.tex} (or in your \texttt{TEXMFHOME}), then:\par\medskip
+  Put the five \texttt{beamer*themepulito.sty} files next to your \texttt{.tex} (or in your \texttt{TEXMFHOME}), then:\par\medskip
 \begin{snippet}
 \documentclass[aspectratio=169, 11pt, t]{beamer}  % 16:9, top-aligned frames
-\usetheme{minimal}
+\usetheme{pulito}  % or one part: \usecolortheme{pulito}
 \graphicspath{{img/}}
 
-\title{Time Series Analysis:}       % heavy, 30pt
-\subtitle{an IoT-oriented overview} % extra-light, 28pt
-\institute{Course \\ \textit{Degree}}
-\author[Short]{Full Name \\ \footnotesize\textit{mail@example.org}}
+\title{Talk title:}             % heavy, 30pt
+\subtitle{a lighter subtitle}   % extra-light, 28pt
+\institute{Event \\ \textit{Affiliation}}
+\author[Short]{Full Name \\ \footnotesize\textit{you@example.org}}
 \titlegraphic{\includegraphics[height=12mm]{logo}}  % bottom-right of title page
 \end{snippet}
 \end{frame}
@@ -81,8 +81,8 @@
   \end{itemize}\medskip
 \begin{snippet}
 \begin{frame}[c]                        % centred column layout
-\begin{frame}[fragile]{Hands-on}         % frame with code
-\begin{frame}{Forecasting:}{\color{stats}Statistical methods}  % title + accent subtitle
+\begin{frame}[fragile]{Code}             % frame with code
+\begin{frame}{Results:}{\color{pulito-red}first experiment}  % title + accent subtitle
 \end{snippet}
 \end{frame}
 
@@ -93,25 +93,25 @@
   {\fontsize{24}{28}\selectfont Regular \hfill\normalsize default\par}\smallskip
   {\fontsize{24}{28}\selectfont\light Light \hfill\normalsize\mdseries\cs{light}\par}\smallskip
   {\fontsize{24}{28}\selectfont\xlight ExtraLight \hfill\normalsize\mdseries\cs{xlight}\par}\medskip
-  \texttt{monospace: Inconsolatazi4} \hfill math: $\hat y_{t+1} = \alpha y_t + (1-\alpha)\,\hat y_t$
+  \texttt{monospace: Inconsolatazi4} \hfill math: $\varphi = \dfrac{1+\sqrt{5}}{2}$
 \end{frame}
 
 % swatches drawn from the theme's own colour names, so the slide stays in sync with the .sty
-\begin{frame}{Palette}{Named colours, usable as \texttt{\textbackslash color\{name\}} or \texttt{fill=name}}
+\begin{frame}{Palette}{Named colours, prefixed \texttt{pulito-}}
   \vspace{4mm}\centering
   \begin{tikzpicture}[x=1mm, y=1mm]
     \foreach \c/\h/\r [count=\i from 0] in {ink/333333/text, paper/EFEFEF/boxes, faint/D9D9D9/labels,
-        code/5C6166/code, link/6FA8DC/links, sky/3D85C6/keywords, orange/F6B26B/accent} {
-      \fill[\c, rounded corners=2mm] (\i*20,0) rectangle +(16,12);
+        code/5C6166/listings, link/6FA8DC/links, lilac/D9D2E9/fill, azure/9FC5E8/fill} {
+      \fill[pulito-\c, rounded corners=2mm] (\i*20,0) rectangle +(16,12);
       \node[below right, inner sep=0, font=\scriptsize\bfseries] at (\i*20,-2) {\c};
       \node[below right, inner sep=0, font=\tiny\light] at (\i*20,-6) {\#\h\ \r};}
-    \foreach \c/\h/\r [count=\i from 0] in {naive/8E7CC3/naive, stats/E06666/stats, ml/6AA84F/ML,
-        dl/F1C232/DL, lilac/D9D2E9/fill, azure/9FC5E8/fill, rose/F4CCCC/fill} {
-      \fill[\c, rounded corners=2mm] (\i*20,-28) rectangle +(16,12);
+    \foreach \c/\h/\r [count=\i from 0] in {red/E06666/alert, green/6AA84F/accent, blue/3D85C6/keywords,
+        violet/8E7CC3/accent, yellow/F1C232/accent, orange/F6B26B/accent, rose/F4CCCC/fill} {
+      \fill[pulito-\c, rounded corners=2mm] (\i*20,-28) rectangle +(16,12);
       \node[below right, inner sep=0, font=\scriptsize\bfseries] at (\i*20,-30) {\c};
       \node[below right, inner sep=0, font=\tiny\light] at (\i*20,-34) {\#\h\ \r};}
   \end{tikzpicture}\par\vfill\raggedright
-  {\small\light Row 2: one accent per family (subtitles, highlights) and pastel fills for diagrams.}\vspace{6mm}
+  {\small\light Neutrals for text and boxes, six accents for subtitles and highlights, pastels for diagrams.}\vspace{6mm}
 \end{frame}
 
 % ===== Part 2: building blocks =====
@@ -124,10 +124,10 @@
     \cs{placeholder}\texttt{\{w\}\{h\}}         & empty rounded card with a ghost ``?'' \\
     \texttt{graybox}\texttt{[tcb opts]}         & rounded, centred box for formulas and definitions \\
     \texttt{code}\texttt{[listing opts]}        & Python listing in a gray box, tagged with \cs{codetag} \\
-    \cs{partframe}\texttt{[opts]\{kicker\}\{title\}\{file\}} & full section-divider frame \\
+    \cs{partframe}\texttt{[opts]\{kicker\}\{title\}\{file\}} & section divider; also a \cs{section} \\
     \cs{coltitle}\texttt{\{title\}\{subtitle\}} & frame title typeset inside a column \\
     \cs{cornerlogo}\texttt{[h]\{file\}}         & logo pinned bottom-right (default height 8\,mm) \\
-    \cs{emo}\texttt{\{name\}}                   & text-sized Twemoji, e.g.\ \cs{emo}\texttt{\{beer mug\}} \emo{beer mug} \\
+    \cs{emo}\texttt{\{name\}}                   & text-sized Twemoji, e.g.\ \cs{emo}\texttt{\{rocket\}} \emo{rocket} \\
     \cs{light}, \cs{xlight}, \cs{heavy}         & Inter weight switches \\
   \end{tabular}
 \end{frame}
@@ -152,17 +152,18 @@
     \column{.5\textwidth}
 \begin{snippet}
 \begin{graybox}[height=40mm]
-  \textbf{Z-score} \emo{pushpin}\par\medskip
-  {\Large$Z = \dfrac{x-\mu}{\sigma}$}
-  \par\medskip anomaly if $|Z| > k$
+  \textbf{Golden ratio} \emo{pushpin}
+  \par\medskip
+  {\Large$\varphi = \dfrac{1+\sqrt{5}}{2}$}
+  \par\medskip $\varphi \approx 1.618$
 \end{graybox}
 \end{snippet}
       \small\light Any tcolorbox key works: \texttt{width}, \texttt{height}, \texttt{colback}\dots
     \column{.45\textwidth}
       \begin{graybox}[height=40mm]
-        \textbf{Z-score} \emo{pushpin}\par\medskip
-        {\Large$Z = \dfrac{x-\mu}{\sigma}$}\par\medskip
-        anomaly if $|Z| > k$
+        \textbf{Golden ratio} \emo{pushpin}\par\medskip
+        {\Large$\varphi = \dfrac{1+\sqrt{5}}{2}$}\par\medskip
+        $\varphi \approx 1.618$
       \end{graybox}
   \end{columns}
 \end{frame}
@@ -172,20 +173,20 @@
     \column{.5\textwidth}
 \begin{snippet}
 % preamble or frame: words to highlight
-\lstset{emph={[1]fit,predict},  % red
-        emph={[2]model}}         % blue
+\lstset{emph={[1]fib},      % red
+        emph={[2]ratio}}    % blue
 
 % in a [fragile] frame, at column 0:
 \begin{code}
-model.fit(train_data)
-pred = model.predict(12)
+# safe as a first line
+ratio = fib(21) / fib(20)
 \end{code}
 \end{snippet}
     \column{.45\textwidth}
-      \lstset{emph={[1]fit,predict}, emph={[2]model}}
+      \lstset{emph={[1]fib}, emph={[2]ratio}}
 \begin{code}
-model.fit(train_data)
-pred = model.predict(12)
+# safe as a first line
+ratio = fib(21) / fib(20)
 \end{code}
       \smallskip\small\light Other languages: pass \texttt{[language=bash]} and \cs{renewcommand}\cs{codetag}\texttt{\{.sh\}}.
   \end{columns}
@@ -193,15 +194,15 @@ pred = model.predict(12)
 
 \begin{frame}[fragile]{Building blocks}{Layout helpers}
 \begin{snippet}
-\partframe[page=5]{Part 1}{Forecasting}{example-image-duck}  % own frame
+\partframe[page=5]{Part 1}{Methods}{example-image-duck}  % own frame + \section
 
 \begin{frame}[c]\begin{columns}[c]          % title inside a column, beside a tall card
-  \column{.58\textwidth}\coltitle{Why?}{optional subtitle} ...
+  \column{.58\textwidth}\coltitle{Title}{optional subtitle} ...
   \column{.36\textwidth}\card[height=78mm]{photo}
 \end{columns}
 
 \cornerlogo[18mm]{example-image-duck}          % anywhere in a frame
-Cheers \emo{beer mug}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g. \emo{1fae0}
+Ciao \emo{waving hand}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g. \emo{1fae0}
 \end{snippet}
   \cornerlogo{example-image-duck}
 \end{frame}
@@ -213,8 +214,8 @@ Cheers \emo{beer mug}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g.
 \begin{frame}[c]
   \begin{columns}[c]
     \column{.58\textwidth}
-      \coltitle{Why?}{}
-      {\fontsize{13}{16}\selectfont\light Because\\in each \textbf{real-world}\\scenario you can\\think of, we have\\\textbf{time series.}\par}
+      \coltitle{Pulito.}{}
+      {\fontsize{13}{16}\selectfont\light Clean\\does not mean \textbf{empty}:\\every element\\\textbf{earns its place.}\par}
     \column{.36\textwidth}\placeholder{52mm}{78mm}
   \end{columns}
   \tpl{T3 statement · [c] + \textbackslash coltitle + \textbackslash placeholder}
@@ -224,16 +225,16 @@ Cheers \emo{beer mug}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g.
 \begin{frame}[c]
   \begin{columns}[c]
     \column{.58\textwidth}
-      \coltitle{Why in IoT?}{Industrial examples}
-      Predictive maintenance:
+      \coltitle{Principles}{of a clean slide}
+      Content:
       \begin{itemize}
-        \item Detect equipment degradation
-        \item Plan maintenance early
+        \item One idea per slide
+        \item Few words, large type
       \end{itemize}
-      Sensor fault detection:
+      Form:
       \begin{itemize}
-        \item Identify drift or failure
-        \item Real-time alerts
+        \item Whitespace is a feature
+        \item One accent colour at a time
       \end{itemize}
     \column{.36\textwidth}\card[height=78mm, page=8]{example-image-duck-portrait}
   \end{columns}
@@ -247,11 +248,11 @@ Cheers \emo{beer mug}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g.
 \end{frame}
 
 % T6 definition: one sentence, then a wide formula box centred by \vfill
-\begin{frame}{What is a time series?}
-  A time series is a \textbf{sequence} of points sampled with a certain frequency and indexed in \textbf{time order}.
+\begin{frame}{The Fibonacci sequence}
+  Each term is the \textbf{sum} of the two \textbf{preceding} ones.
   \vfill
   \begin{graybox}[width=.85\linewidth, height=25mm]
-    \Large$y = \{y_1, y_2, \dots, y_t, \dots, y_T\}, \qquad y_t \in \mathbb{R}^N$
+    \Large$F_0 = 0, \quad F_1 = 1, \qquad F_n = F_{n-1} + F_{n-2}$
   \end{graybox}
   \vfill
   \tpl{T6 definition · \textbackslash vfill + graybox[width=.85\textbackslash linewidth]}
@@ -261,47 +262,46 @@ Cheers \emo{beer mug}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g.
 \begin{frame}[c]
   \begin{columns}[c]
     \column{.5\textwidth}
-      \coltitle{TS forecasting:}{\color{naive}Naive methods}
+      \coltitle{The golden ratio}{\color{pulito-violet}a classic of proportion}
       \begin{itemize}
-        \item Moving average
-        \item Exponential smoothing
+        \item Ratio of consecutive Fibonacci numbers
+        \item Converges to $\varphi$
       \end{itemize}
-      \vspace{14mm}Very simple but sometimes\\very effective!
+      \vspace{14mm}A simple rule,\\a surprising limit.
     \column{.45\textwidth}
       \begin{graybox}[height=80mm]\footnotesize
-        \textbf{Exponential smoothing} \emo{pushpin}\\\textit{also called exponential moving average}\par\medskip
-        Weighted average of past observations with exponentially decreasing weights\par\bigskip
-        {\Large$\hat y_{t+1} = \alpha y_t + (1-\alpha)\,\hat y_t$}\par\medskip
-        $0 < \alpha \le 1$
+        \textbf{Golden ratio} \emo{pushpin}\\\textit{the positive root of $x^2 = x + 1$}\par\bigskip
+        {\Large$\varphi = \lim\limits_{n\to\infty} \dfrac{F_{n+1}}{F_n} = \dfrac{1+\sqrt{5}}{2}$}\par\bigskip
+        $\varphi \approx 1.618$
       \end{graybox}
   \end{columns}
-  \tpl{T7 text + side box · \textbackslash coltitle\{\}\{\textbackslash color\{naive\}..\} + graybox[height=80mm]}
+  \tpl{T7 text + side box · \textbackslash coltitle\{\}\{\textbackslash color\{pulito-violet\}..\} + graybox[height=80mm]}
 \end{frame}
 
 % T8 figure build-up: overlays swap the caption and the image in place
 \begin{frame}{A figure, step by step}
-  One duck.\only<2>{ Then \textbf{\color{stats}another duck}, in the same place.}
+  One duck.\only<2>{ Then \textbf{\color{pulito-red}another duck}, in the same place.}
   \par\vspace{2mm}\centering
   \includegraphics<1>[height=54mm, page=10]{example-image-duck}%
   \includegraphics<2>[height=54mm, page=15]{example-image-duck}
   \tpl{T8 figure build-up · \textbackslash only<n> + \textbackslash includegraphics<n>}
 \end{frame}
 
-% T9 part divider: \partframe builds the whole frame
-\partframe[page=7]{Part 2}{TS Anomaly\\Detection}{example-image-duck}
+% T9 part divider: \partframe builds the whole frame and starts a \section
+\partframe[page=7]{Part 4}{Another\\section}{example-image-duck}
 
 % T10 diagram: TikZ boxes in pastel fills, mm grid for easy placement
-\begin{frame}{TS anomaly detection}{A less basic idea}
+\begin{frame}{Diagrams}{From idea to slide}
   \centering\vspace{2mm}
   \begin{tikzpicture}[x=1mm, y=1mm, >=Stealth, every path/.style={draw=black!60, thick},
       box/.style={rounded corners=2mm, minimum width=27mm, align=center, font=\footnotesize, draw=none}]
-    \node[box, fill=lilac, minimum height=42mm] (in) at (0,0) {Input};
-    \node[box, fill=azure, minimum height=16mm] (fm) at (37,13) {Forecasting Model};
-    \node[box, fill=lilac, minimum height=8mm]  (mp) at (37,-3) {Model Prediction};
+    \node[box, fill=pulito-lilac, minimum height=42mm] (in) at (0,0) {Idea};
+    \node[box, fill=pulito-azure, minimum height=16mm] (fm) at (37,13) {Sketch};
+    \node[box, fill=pulito-lilac, minimum height=8mm]  (mp) at (37,-3) {Draft};
     \node[circle, draw, minimum size=9mm] (x) at (37,-16) {};
     \draw (x.45) -- (x.225) (x.135) -- (x.315);
-    \node[box, fill=rose, minimum height=24mm] (an) at (74,10) {Anomalies};
-    \node[box, fill=azure, minimum height=12mm] (sc) at (74,-16) {Scorer};
+    \node[box, fill=pulito-rose, minimum height=24mm] (an) at (74,10) {Slide};
+    \node[box, fill=pulito-azure, minimum height=12mm] (sc) at (74,-16) {Review};
     \draw[->] (in.east |- fm) -- (fm);
     \draw[->] (fm) -- (mp);
     \draw[->] (mp) -- (x);
@@ -309,40 +309,42 @@ Cheers \emo{beer mug}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g.
     \draw[->] (x) -- (sc);
     \draw[->] (sc) -- (an);
   \end{tikzpicture}
-  \tpl{T10 diagram · tikz, fill=lilac/azure/rose}
+  \tpl{T10 diagram · tikz, fill=pulito-lilac/azure/rose}
 \end{frame}
 
-% T11 code: short intro line, listing with highlighted API names
-\begin{frame}[fragile]{Hands-on moment!}
-  In \texttt{sktime}, every forecaster shares the same interface.\par\medskip
-  \lstset{emph={[1]fit,predict,predict_interval,update}, emph={[2]forecaster}}
-\begin{code}[basicstyle=\ttfamily\footnotesize\color{code}]
-forecaster.fit(y_train, fh=fh)       # train the model on a target series
-forecaster.predict(fh)               # forecast future values
-forecaster.predict_interval(fh)      # prediction intervals (if supported)
-forecaster.update(y_new)             # ingest new observations
+% T11 code: short intro line, listing with highlighted names
+\begin{frame}[fragile]{Code}
+  Python by default; highlight the names that matter with \texttt{\textbackslash lstset}.\par\medskip
+  \lstset{emph={[1]fib}, emph={[2]ratio}}
+\begin{code}[basicstyle=\ttfamily\footnotesize\color{pulito-code}]
+def fib(n):                  # n-th Fibonacci number
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+ratio = fib(21) / fib(20)    # 1.6180..., close to the golden ratio
 \end{code}
   \renewcommand\codetag{.sh}
 \begin{code}[language=bash]
-pip install sktime
+latexmk demo
 \end{code}
   \tpl{T11 code · [fragile] + code + \textbackslash lstset\{emph=..\} + \textbackslash codetag}
 \end{frame}
 
 % T12 text + corner logo: links, emoji bullets, logo bottom-right
-\begin{frame}{Hands-on moment!}
-  Today's examples use \textbf{\texttt{sktime}}: a unified, scikit-learn-like interface
-  for machine learning with time series.\par\medskip
+\begin{frame}{Links and logos}
+  Links take the link colour; a logo can sit quietly in the corner.\par\medskip
   For those interested:\par\medskip
-  \emo{backhand index pointing right} \href{https://www.sktime.net}{\underline{\textit{sktime.net}}}\\
-  \emo{backhand index pointing right} \href{https://ctan.org/pkg/beamer}{\underline{\textit{ctan.org/pkg/beamer}}}
+  \emo{backhand index pointing right} \href{https://ctan.org/pkg/beamer}{\underline{\textit{ctan.org/pkg/beamer}}}\\
+  \emo{backhand index pointing right} \href{https://ctan.org/pkg/duckuments}{\underline{\textit{ctan.org/pkg/duckuments}}}
   \cornerlogo{example-image-duck}
   \tpl{T12 text + corner logo · \textbackslash href + \textbackslash emo + \textbackslash cornerlogo}
 \end{frame}
 
 % T13 closing: plain frame laid out like the title page
 \begin{frame}[plain]
-  \vspace*{22mm}\hspace*{5mm}{\fontsize{28}{33}\selectfont\xlight Thank you for\\[1mm]\hspace*{5mm}your attention!\par}
+  \vspace*{22mm}\hspace*{5mm}{\fontsize{28}{33}\selectfont\xlight Grazie!\\[1mm]\hspace*{5mm}Questions?\par}
   \vfill\hspace*{5mm}\begin{minipage}[b]{.5\linewidth}
     \textbf{Feel free to reach me!} \emo{waving hand}\\\footnotesize\textit{you@example.org}
   \end{minipage}\hfill\includegraphics[height=12mm]{example-image-duck}\hspace*{7mm}\par\vspace*{5mm}

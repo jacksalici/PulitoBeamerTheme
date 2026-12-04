@@ -1,0 +1,50 @@
+% Pulito inner theme: lists, title page and the building blocks (cards, boxes, code, dividers).
+\ProvidesPackage{beamerinnerthemepulito}[2026/12/04 v1.0 Pulito inner theme]
+\mode<presentation>
+\RequirePackage{tikz,pifont,twemojis}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,listings}
+
+% --- lists: heavy arrow, hollow sub-bullet, same size at every level ---
+\setbeamertemplate{itemize item}{\small\ding{212}}
+\setbeamertemplate{itemize subitem}{\footnotesize$\circ$}
+\setbeamerfont{itemize/enumerate subbody}{size=\normalsize}
+
+% --- title page: heavy title, extra-light subtitle, author left, title graphic right ---
+\defbeamertemplate{title page}{pulito}{\vfill
+  {\fontsize{30}{33}\selectfont\heavy\inserttitle\par}
+  {\fontsize{28}{33}\selectfont\xlight\insertsubtitle\par}\vspace{3mm}
+  {\scriptsize\insertinstitute\par}\vfill
+  \begin{minipage}[b]{.5\linewidth}\insertauthor\end{minipage}\hfill\inserttitlegraphic\par}
+\setbeamertemplate{title page}[pulito]
+
+% --- building blocks ---
+% \card[graphics opts]{file}: image with rounded corners
+\newcommand\card[2][]{\tikz{\node[inner sep=0](i){\phantom{\includegraphics[#1]{#2}}};
+  \clip[rounded corners=3mm](i.south west) rectangle (i.north east);
+  \node[inner sep=0] at (i) {\includegraphics[#1]{#2}};}}
+% \placeholder{w}{h}: empty card with a ghost question mark
+\newcommand\placeholder[2]{\tikz\node[fill=pulito-paper, rounded corners=4mm, minimum width=#1,
+  minimum height=#2, text=white, font=\fontsize{60}{60}\selectfont\heavy]{?};}
+% graybox: rounded, centred container for formulas and definitions
+\newtcolorbox{graybox}[1][]{colback=pulito-paper, colframe=pulito-paper, boxrule=0pt, arc=4mm,
+  halign=flush center, valign=center, #1}  % flush: plain \centering, no stretched spaces
+% code: Python listing in a graybox, tagged with \codetag (renew it for other languages)
+\newcommand\codetag{.py}
+\lstdefinestyle{pulito}{language=Python, basicstyle=\ttfamily\small\color{pulito-code},
+  columns=fullflexible, keepspaces, upquote, showstringspaces=false,
+  keywordstyle=\color{pulito-blue}, commentstyle=\color{pulito-green}, stringstyle=\color{pulito-red},
+  emphstyle={[1]\color{pulito-red}}, emphstyle={[2]\color{pulito-blue}}}
+% !O{}: the optional-arg lookahead must not skip the newline, or a first line starting with # or \ is lost
+\NewTCBListing{code}{ !O{} }{enhanced, listing only, colback=pulito-paper, colframe=pulito-paper,
+  boxrule=0pt, arc=4mm, left=4mm, top=2mm, bottom=2mm, listing options={style=pulito, #1},
+  overlay={\node[anchor=north east, text=white, font=\bfseries] at ([shift={(-3mm,-1mm)}]frame.north east) {\codetag};}}
+% \partframe[graphics opts]{kicker}{title}{image}: section divider; also starts a \section (outline, toc)
+\newcommand\partframe[4][]{\section{#3}\begin{frame}[c]\begin{columns}[c]
+  \column{.4\textwidth}{\fontsize{20}{24}\selectfont\light #2\par\fontsize{22}{26}\selectfont\heavy #3\par}
+  \column{.55\textwidth}\card[width=\linewidth, #1]{#4}\end{columns}\end{frame}}
+% \coltitle{title}{subtitle}: frame title set inside a column (text beside a tall card)
+\newcommand\coltitle[2]{{\usebeamerfont{frametitle}#1\par}{\usebeamerfont{framesubtitle}#2\par}\vspace{4mm}}
+\newcommand\emo[1]{\raisebox{-.2ex}{\twemoji[height=1em]{#1}}}  % text-sized emoji: \emo{rocket}
+
+\mode<all>

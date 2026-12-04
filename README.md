@@ -1,31 +1,24 @@
-# Minimal — a Beamer theme
+# Pulito
 
-White canvas, Inter type, gray ink, pastel accents. No headers, footers or navigation chrome: just a title, the content and a few rounded building blocks.
-Extracted from the *Time Series Analysis: an IoT-oriented overview* lecture slides.
+**A clean Beamer theme.** *Pulito* (/puˈliːto/) is Italian for *clean*: tidy, essential, nothing out of place.
 
-| File | What it is |
-|---|---|
-| `beamerthememinimal.sty` | the theme |
-| `demo.tex` → `demo.pdf` | usage guide + gallery of 13 template pages (each labelled in its footer) |
-| `template.tex` | bare starter deck to copy |
-| `.latexmkrc` | makes `latexmk` build with LuaLaTeX, aux files in `build/` |
+White canvas. Inter type in five weights. Gray ink, pastel accents, rounded corners. No header bars, no footers, no navigation clutter: your content, set with care, and a lot of whitespace.
+Pulito borrows from the Italian design tradition: few elements, chosen well, each doing one job properly.
 
-## Requirements
+→ **See it in action: [`demo.pdf`](demo.pdf)**, the usage guide plus a gallery of 13 ready-to-copy template pages.
 
-- **LuaLaTeX** (the theme loads `fontspec`; XeLaTeX should also work but is untested)
-- **Inter** installed as `.otf` files named `Inter-Regular`, `-Italic`, `-Light`, `-ExtraLight`, `-SemiBold`, `-SemiBoldItalic`, `-Bold` ([rsms.me/inter](https://rsms.me/inter/))
-- **Inconsolatazi4** (ships with TeX Live)
-- Packages: `tikz`, `pifont`, `twemojis`, `tcolorbox` (with `skins`, `listings`)
-- Demo and starter only: [`duckuments`](https://ctan.org/pkg/duckuments) for the sample images (`tlmgr install duckuments`)
+## Why Pulito
 
-## Usage
+- **Typography first.** Inter from ExtraLight to Bold, hierarchy built from weight rather than boxes. Math in serif, code in Inconsolata.
+- **Calm colour.** Gray ink on white, six accents for when something matters, three pastels for diagrams. Every colour is namespaced `pulito-*`, so nothing clashes with your packages.
+- **Building blocks, not boilerplate.** Rounded image cards, formula boxes, code boxes, section dividers, column titles, corner logos and emoji, each one macro away.
+- **Proper Beamer.** Split into colour, font, inner and outer themes, uses named templates, and only applies in `presentation` mode. Dividers are real `\section`s, so they show up in the PDF outline and in `\tableofcontents`.
 
-Put `beamerthememinimal.sty` next to your `.tex` (or in `$(kpsewhich -var-value TEXMFHOME)/tex/latex/`), then:
+## Quick start
 
 ```latex
 \documentclass[aspectratio=169, 11pt, t]{beamer}
-\usetheme{minimal}
-\graphicspath{{img/}}
+\usetheme{pulito}
 
 \title{Talk title:}            % heavy, 30pt
 \subtitle{a lighter subtitle}   % extra-light, 28pt
@@ -34,27 +27,42 @@ Put `beamerthememinimal.sty` next to your `.tex` (or in `$(kpsewhich -var-value 
 \titlegraphic{\includegraphics[height=12mm]{logo}}
 ```
 
-Build with `latexmk demo` (or `latexmk template`): `.latexmkrc` selects LuaLaTeX, writes aux files to `build/` and the PDF next to the source. Clean with `latexmk -C`. Start a new deck from `template.tex`.
+```sh
+latexmk demo        # LuaLaTeX via .latexmkrc; aux files in build/, PDF next to the source
+latexmk -C demo     # clean
+```
 
-### Building blocks
+Starting a new deck? Copy **`template.tex`**.
 
-| Macro / environment | Purpose |
+Only want part of the look? Each sub-theme loads on its own: `\usecolortheme{pulito}`, `\usefonttheme{pulito}`, `\useinnertheme{pulito}`, `\useoutertheme{pulito}`.
+
+## Requirements
+
+- **LuaLaTeX** or XeLaTeX. The theme checks the engine at load time and stops with a clear message under pdfLaTeX. The colour theme alone also works with pdfLaTeX.
+- **[Inter](https://rsms.me/inter/)** as static `.otf` files (`Inter-Regular`, `-Italic`, `-Light`, `-ExtraLight`, `-SemiBold`, `-SemiBoldItalic`, `-Bold`). If they are missing, Pulito warns and falls back to the default sans font.
+- **Inconsolatazi4** (ships with TeX Live), plus `tikz`, `pifont`, `twemojis`, `tcolorbox`.
+- Demo and starter only: **[duckuments](https://ctan.org/pkg/duckuments)** for the sample images (`tlmgr install duckuments`).
+
+## The toolkit
+
+| Macro / environment | What it does |
 |---|---|
 | `\card[opts]{file}` | image with rounded corners; `opts` go to `\includegraphics` |
-| `\placeholder{w}{h}` | empty rounded card with a ghost “?” |
+| `\placeholder{w}{h}` | empty rounded card with a ghost “?”, for images you don't have yet |
 | `graybox[tcb opts]` | rounded, centred box for formulas and definitions |
-| `code[listing opts]` | Python listing in a gray box tagged `\codetag` (default `.py`); needs a `[fragile]` frame |
-| `\partframe[opts]{kicker}{title}{file}` | complete section-divider frame (use outside a frame); `opts` go to `\card` |
+| `code[listing opts]` | Python listing in a gray box, tagged `\codetag` (default `.py`); needs a `[fragile]` frame |
+| `\partframe[opts]{kicker}{title}{file}` | full section-divider frame; also starts a `\section` |
 | `\coltitle{title}{subtitle}` | frame title set inside a column, beside a tall card |
 | `\cornerlogo[h]{file}` | logo pinned to the bottom-right corner (default 8 mm) |
-| `\emo{name}` | text-sized Twemoji, e.g. `\emo{beer mug}` |
-| `\light`, `\xlight`, `\heavy` | Inter weight switches (with `\bfseries` = SemiBold) |
+| `\emo{name}` | text-sized Twemoji: `\emo{rocket}`, `\emo{flag: Italy}` |
+| `\light`, `\xlight`, `\heavy` | Inter weight switches (`\bfseries` is SemiBold) |
 
-Colours: `ink`, `paper`, `faint`, `code`, `link`, `sky`, `orange`; one accent per family `naive`, `stats`, `ml`, `dl`; diagram fills `lilac`, `azure`, `rose`. Accent subtitles: `\begin{frame}{Title:}{\color{stats}Subtitle}`.
+**Palette:** `pulito-` + `ink` · `paper` · `faint` · `code` · `link` (neutrals), `red` · `green` · `blue` · `violet` · `yellow` · `orange` (accents), `lilac` · `azure` · `rose` (fills).
+Accent a subtitle with `\begin{frame}{Results:}{\color{pulito-red}first experiment}`.
 
-Highlight API names in code with `\lstset{emph={[1]fit,predict}, emph={[2]model}}` (red / blue). For other languages: `\begin{code}[language=bash]` and `\renewcommand\codetag{.sh}`.
+**Code:** highlight names with `\lstset{emph={[1]fib}, emph={[2]ratio}}` (red / blue). For another language, use `\begin{code}[language=bash]` and `\renewcommand\codetag{.sh}`.
 
-### Template pages (in `demo.pdf`)
+## Template pages
 
 | # | Page | Recipe |
 |---|---|---|
@@ -66,16 +74,32 @@ Highlight API names in code with `\lstset{emph={[1]fit,predict}, emph={[2]model}
 | T6 | definition | sentence + `\vfill` + wide `graybox` |
 | T7 | text + side box | accent subtitle + tall `graybox` |
 | T8 | figure build-up | `\only<n>` + `\includegraphics<n>` |
-| T9 | part divider | `\partframe` |
-| T10 | diagram | TikZ boxes in `lilac` / `azure` / `rose` |
+| T9 | section divider | `\partframe` |
+| T10 | diagram | TikZ boxes in `pulito-lilac` / `-azure` / `-rose` |
 | T11 | code | `[fragile]` + `code` |
 | T12 | text + corner logo | `\href` + `\emo` + `\cornerlogo` |
 | T13 | closing | `[plain]`, `\xlight` 28pt |
 
-The source of each page is in `demo.tex`, marked by a `% Tn` comment.
+Each page's source is in `demo.tex`, marked by a `% Tn` comment.
 
-## Notes
+## Files
 
-- Frame options: default `[t]` (from the class option), `[c]` for column layouts, `[plain]` for title/closing, `[fragile]` for code.
-- `code` is declared with `\NewTCBListing{code}{ !O{} }` so a first line starting with `#` or `\` is kept (a plain `[1][]` optional argument would swallow it).
-- Sample images are the `duckuments` example ducks: `example-image-duck` (landscape) and `example-image-duck-portrait`, each with 128 variants chosen by `page=N`, e.g. `\card[height=78mm, page=8]{example-image-duck-portrait}`. Replace them with your own.
+| File | |
+|---|---|
+| `beamerthemepulito.sty` | entry point: checks the engine, loads the four parts |
+| `beamercolorthemepulito.sty` | palette and Beamer colours |
+| `beamerfontthemepulito.sty` | Inter, Inconsolata, weight switches, title fonts |
+| `beamerouterthemepulito.sty` | margins, frame title, corner logo |
+| `beamerinnerthemepulito.sty` | lists, title page, building blocks |
+| `demo.tex` / `demo.pdf` | usage guide + template gallery |
+| `template.tex` | starter deck |
+| `.latexmkrc` | LuaLaTeX, aux files in `build/` |
+
+## Good to know
+
+- Pulito's look applies in `presentation` mode only. In `beamerarticle` handouts, the macros are not defined.
+- Font sizes are fixed (titles at 16 pt, title page at 30 pt) and do not scale with the class size option.
+- The `code` environment keeps a first line that starts with `#` or `\` intact (it uses `\NewTCBListing` with `!O{}`).
+- The sample images are the `duckuments` ducks: `page=N` picks one of 128 variants. Swap in your own photos.
+
+*Fatto con cura.*

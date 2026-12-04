@@ -1,0 +1,26 @@
+% Pulito font theme: Inter in five weights, Inconsolata for code, serif math.
+\ProvidesPackage{beamerfontthemepulito}[2026/12/04 v1.0 Pulito font theme]
+\mode<presentation>
+\RequirePackage{fontspec}
+
+% Inter as static .otf files; without them keep the default font and say so
+\IfFontExistsTF{Inter-Regular.otf}{%
+  \setsansfont{Inter}[Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic,
+    BoldFont=*-SemiBold, BoldItalicFont=*-SemiBoldItalic,
+    FontFace={l}{n}{*-Light}, FontFace={el}{n}{*-ExtraLight}, FontFace={eb}{n}{*-Bold}]}{%
+  \PackageWarningNoLine{beamerfontthemepulito}{Inter (.otf) not found: using the default sans font}}
+% mono has only two weights: map the Inter-only series onto them so \texttt works under \light/\heavy
+\setmonofont{Inconsolatazi4}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  FontFace={l}{n}{*-Regular}, FontFace={el}{n}{*-Regular}, FontFace={eb}{n}{*-Bold}]
+\usefonttheme[onlymath]{serif}
+
+% weight switches; \bfseries is SemiBold
+\newcommand\light{\fontseries{l}\selectfont}
+\newcommand\xlight{\fontseries{el}\selectfont}
+\newcommand\heavy{\fontseries{eb}\selectfont}
+
+% titles: semibold title over a light subtitle, same size
+\setbeamerfont{frametitle}{size=\fontsize{16}{19}, series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\fontsize{16}{19}, series=\light}
+
+\mode<all>

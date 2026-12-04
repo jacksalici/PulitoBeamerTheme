@@ -4,3 +4,15 @@ build/
 *.pdf
 !demo.pdf
 .DS_Store
+# aux files from builds that bypass .latexmkrc (e.g. editor auto-builds)
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.listing
+*.synctex.gz
