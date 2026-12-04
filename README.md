@@ -7,7 +7,7 @@
 White canvas. Inter type in five weights. Gray ink, pastel accents, rounded corners. No header bars, no footers, no navigation clutter: your content, set with care, and a lot of whitespace.
 Pulito borrows from the Italian design tradition: few elements, chosen well, each doing one job properly.
 
-→ **See it in action: [`demo.pdf`](demo.pdf)**, the usage guide plus a gallery of 13 ready-to-copy template pages.
+→ **See it in action: [`demo/demo.pdf`](demo/demo.pdf)**, the usage guide plus a gallery of 13 ready-to-copy template pages.
 
 ## Why Pulito
 
@@ -79,11 +79,12 @@ Collaborators clone with `git clone --recurse-submodules …` (a plain clone lea
 ```
 
 ```sh
-latexmk demo        # LuaLaTeX via .latexmkrc; aux files in build/, PDF next to the source
-latexmk -C demo     # clean
+cd demo
+latexmk             # LuaLaTeX via demo/.latexmkrc; aux files in demo/build/, PDF next to the source
+latexmk -C          # clean
 ```
 
-Starting a new deck? Copy the preamble above and lift any page from `demo.tex`.
+Starting a new deck? Copy the preamble above and lift any page from `demo/demo.tex`.
 
 Only want part of the look? Each sub-theme loads on its own: `\usecolortheme{pulito}`, `\usefonttheme{pulito}`, `\useinnertheme{pulito}`, `\useoutertheme{pulito}`.
 
@@ -124,7 +125,7 @@ Accent a subtitle with `\begin{frame}{Results:}{\color{pulito-red}first experime
 | T12 | text + corner logo | `\href` + `\emo` + `\cornerlogo` |
 | T13 | closing | `[plain]`, `\xlight` 28pt |
 
-Each page's source is in `demo.tex`, marked by a `% Tn` comment.
+Each page's source is in `demo/demo.tex`, marked by a `% Tn` comment.
 
 ## Files
 
@@ -135,8 +136,9 @@ Each page's source is in `demo.tex`, marked by a `% Tn` comment.
 | `beamerfontthemepulito.sty` | Inter (`inter` package), Inconsolata, weight switches, title fonts |
 | `beamerouterthemepulito.sty` | margins, frame title, corner logo |
 | `beamerinnerthemepulito.sty` | lists, title page, building blocks |
-| `demo.tex` / `demo.pdf` | usage guide + template gallery |
-| `.latexmkrc` | LuaLaTeX, aux files in `build/` |
+| `demo/demo.tex` / `demo.pdf` | usage guide + template gallery |
+| `demo/.latexmkrc` | builds the demo: LuaLaTeX, aux files in `build/`, theme from the repo root |
+| `.vscode/settings.json` | makes LaTeX Workshop build with `demo/.latexmkrc` (its default recipe forces pdfLaTeX) |
 | `LICENSE` | LPPL 1.3c |
 
 ## Good to know
@@ -161,7 +163,7 @@ Pulito stands on the shoulders of these, none of which is bundled in this repo:
 
 - **[Inter](https://rsms.me/inter/)** typeface by Rasmus Andersson (SIL Open Font License 1.1), via the [`inter`](https://ctan.org/pkg/inter) LaTeX package by Carl-Clemens Ebinger.
 - **[Inconsolata](https://ctan.org/pkg/inconsolata)** by Raph Levien, in Michael Sharpe's `zi4` version (SIL Open Font License 1.1).
-- **[Twemoji](https://github.com/twitter/twemoji)** graphics © Twitter, Inc and other contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via the [`twemojis`](https://ctan.org/pkg/twemojis) package by Jost Rossel. `demo.pdf` contains unmodified Twemoji graphics.
+- **[Twemoji](https://github.com/twitter/twemoji)** graphics © Twitter, Inc and other contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via the [`twemojis`](https://ctan.org/pkg/twemojis) package by Jost Rossel. `demo/demo.pdf` contains unmodified Twemoji graphics.
 - **[duckuments](https://ctan.org/pkg/duckuments)** by Jonathan P. Spratte (LPPL 1.3c): the sample ducks in the demo.
 - **[Beamer](https://ctan.org/pkg/beamer)**, **[PGF/TikZ](https://ctan.org/pkg/pgf)** and **[tcolorbox](https://ctan.org/pkg/tcolorbox)**, which do the heavy lifting.
 

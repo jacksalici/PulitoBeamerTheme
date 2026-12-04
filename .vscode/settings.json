@@ -1,0 +1,8 @@
+{
+  // Pulito needs LuaLaTeX: the default "latexmk" recipe passes -pdf (pdfLaTeX)
+  // and overrides .latexmkrc, so use the recipe that runs plain latexmk instead.
+  "latex-workshop.latex.recipe.default": "latexmk (latexmkrc)",
+  // demo/.latexmkrc keeps aux files in build/: point the extension at them (log, synctex)
+  "latex-workshop.latex.outDir": "%DIR%",
+  "latex-workshop.latex.auxDir": "%DIR%/build"
+}
