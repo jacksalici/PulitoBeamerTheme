@@ -1,0 +1,351 @@
+% Usage guide and template-page gallery for the minimal theme. Build: latexmk demo (LuaLaTeX via .latexmkrc).
+\documentclass[aspectratio=169, 11pt, t]{beamer}
+\usetheme{minimal}
+\usetikzlibrary{arrows.meta}
+\usepackage{array}  % ragged-right table cells
+\graphicspath{{img/}}
+
+% --- demo-only helpers (not part of the theme) ---
+\newcommand\cs[1]{\texttt{\textbackslash#1}}  % typeset a macro name
+% \tpl{label}: faint footer naming the template page and the macros it uses
+\newcommand\tpl[1]{\tikz[remember picture, overlay]\node[anchor=south west, text=black!35,
+  font=\scriptsize\ttfamily] at ([shift={(7mm,3mm)}]current page.south west) {#1};}
+% snippet: LaTeX source in the same graybox look as the theme's code box, tagged .tex
+\lstdefinestyle{tex}{language={[LaTeX]TeX}, texcsstyle=*\color{sky}, commentstyle=\color{ml},
+  moretexcs={card,placeholder,partframe,coltitle,cornerlogo,emo,light,xlight,heavy,usetheme}}
+\NewTCBListing{snippet}{ !O{} }{enhanced, listing only, colback=paper, colframe=paper, boxrule=0pt,
+  arc=4mm, left=3mm, top=1mm, bottom=1mm,
+  listing options={style=minimal, style=tex, basicstyle=\ttfamily\scriptsize\color{code}, #1},
+  overlay={\node[anchor=north east, text=white, font=\bfseries] at ([shift={(-3mm,-1mm)}]frame.north east) {.tex};}}
+
+\title{Minimal:}
+\subtitle{a beamer theme}
+\institute{Usage guide \& template pages\\\textit{white canvas, Inter type, gray ink, pastel accents}}
+\author[Your Name]{Your Name\\\footnotesize\textit{you@example.org}}
+\titlegraphic{\includegraphics[height=12mm]{logo}}
+
+\begin{document}
+
+% T1 title page: \titlepage reads title, subtitle, institute, author, titlegraphic
+\begin{frame}[plain]\titlepage\tpl{T1 title page · [plain] + \textbackslash titlepage}\end{frame}
+
+% T2 agenda: plain list, top-aligned (class option t)
+\begin{frame}{Agenda}
+  \begin{itemize}
+    \item Setup: requirements, preamble, build
+    \item Typography and palette
+    \item Building blocks: the theme's macros
+    \item Template pages: a gallery of ready-made layouts
+  \end{itemize}
+  \tpl{T2 list · \textbackslash begin\{frame\}\{Title\} + itemize}
+\end{frame}
+
+% ===== Part 1: setup =====
+\partframe{Part 1}{Setup}{cover-azure}
+
+\begin{frame}{Setup}{Requirements}
+  \begin{itemize}
+    \item \textbf{LuaLaTeX} (or XeLaTeX): the theme loads \texttt{fontspec}
+    \item Fonts
+      \begin{itemize}
+        \item \textbf{Inter}, as \texttt{.otf}: Regular, Italic, Light, ExtraLight, SemiBold, SemiBoldItalic, Bold
+        \item \textbf{Inconsolatazi4} for code (ships with \TeX\ Live)
+      \end{itemize}
+    \item Packages: \texttt{tikz}, \texttt{pifont}, \texttt{twemojis}, \texttt{tcolorbox} (\texttt{skins}, \texttt{listings})
+    \item Build with \texttt{latexmk}: the bundled \texttt{.latexmkrc} sets \texttt{\$pdf\_mode = 4} (LuaLaTeX)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Setup}{Preamble}
+  Put \texttt{beamerthememinimal.sty} next to your \texttt{.tex} (or in your \texttt{TEXMFHOME}), then:\par\medskip
+\begin{snippet}
+\documentclass[aspectratio=169, 11pt, t]{beamer}  % 16:9, top-aligned frames
+\usetheme{minimal}
+\graphicspath{{img/}}
+
+\title{Time Series Analysis:}       % heavy, 30pt
+\subtitle{an IoT-oriented overview} % extra-light, 28pt
+\institute{Course \\ \textit{Degree}}
+\author[Short]{Full Name \\ \footnotesize\textit{mail@example.org}}
+\titlegraphic{\includegraphics[height=12mm]{logo}}  % bottom-right of title page
+\end{snippet}
+\end{frame}
+
+\begin{frame}[fragile]{Setup}{Frame options}
+  \begin{itemize}
+    \item default \texttt{[t]}: content starts under the title (set by the class option)
+    \item \texttt{[c]}: vertically centred, used for column layouts without a frame title
+    \item \texttt{[plain]}: no title area, used for title and closing pages
+    \item \texttt{[fragile]}: required whenever the frame contains a \texttt{code} box
+  \end{itemize}\medskip
+\begin{snippet}
+\begin{frame}[c]                        % centred column layout
+\begin{frame}[fragile]{Hands-on}         % frame with code
+\begin{frame}{Forecasting:}{\color{stats}Statistical methods}  % title + accent subtitle
+\end{snippet}
+\end{frame}
+
+\begin{frame}{Typography}{Inter in five weights, serif math}
+  \vspace{2mm}
+  {\fontsize{24}{28}\selectfont\heavy Heavy \hfill\normalsize\cs{heavy}\par}\smallskip
+  {\fontsize{24}{28}\selectfont\bfseries SemiBold \hfill\normalsize\mdseries\cs{bfseries}, \cs{textbf}\par}\smallskip
+  {\fontsize{24}{28}\selectfont Regular \hfill\normalsize default\par}\smallskip
+  {\fontsize{24}{28}\selectfont\light Light \hfill\normalsize\mdseries\cs{light}\par}\smallskip
+  {\fontsize{24}{28}\selectfont\xlight ExtraLight \hfill\normalsize\mdseries\cs{xlight}\par}\medskip
+  \texttt{monospace: Inconsolatazi4} \hfill math: $\hat y_{t+1} = \alpha y_t + (1-\alpha)\,\hat y_t$
+\end{frame}
+
+% swatches drawn from the theme's own colour names, so the slide stays in sync with the .sty
+\begin{frame}{Palette}{Named colours, usable as \texttt{\textbackslash color\{name\}} or \texttt{fill=name}}
+  \vspace{4mm}\centering
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \foreach \c/\h/\r [count=\i from 0] in {ink/333333/text, paper/EFEFEF/boxes, faint/D9D9D9/labels,
+        code/5C6166/code, link/6FA8DC/links, sky/3D85C6/keywords, orange/F6B26B/accent} {
+      \fill[\c, rounded corners=2mm] (\i*20,0) rectangle +(16,12);
+      \node[below right, inner sep=0, font=\scriptsize\bfseries] at (\i*20,-2) {\c};
+      \node[below right, inner sep=0, font=\tiny\light] at (\i*20,-6) {\#\h\ \r};}
+    \foreach \c/\h/\r [count=\i from 0] in {naive/8E7CC3/naive, stats/E06666/stats, ml/6AA84F/ML,
+        dl/F1C232/DL, lilac/D9D2E9/fill, azure/9FC5E8/fill, rose/F4CCCC/fill} {
+      \fill[\c, rounded corners=2mm] (\i*20,-28) rectangle +(16,12);
+      \node[below right, inner sep=0, font=\scriptsize\bfseries] at (\i*20,-30) {\c};
+      \node[below right, inner sep=0, font=\tiny\light] at (\i*20,-34) {\#\h\ \r};}
+  \end{tikzpicture}\par\vfill\raggedright
+  {\small\light Row 2: one accent per family (subtitles, highlights) and pastel fills for diagrams.}\vspace{6mm}
+\end{frame}
+
+% ===== Part 2: building blocks =====
+\partframe{Part 2}{Building\\blocks}{cover-lilac}
+
+\begin{frame}{Building blocks}{Reference}
+  \footnotesize\renewcommand\arraystretch{1.3}
+  \begin{tabular}{@{}>{\raggedright}p{.38\linewidth}>{\raggedright\arraybackslash}p{.58\linewidth}@{}}
+    \cs{card}\texttt{[opts]\{file\}}            & image with rounded corners; \texttt{opts} go to \cs{includegraphics} \\
+    \cs{placeholder}\texttt{\{w\}\{h\}}         & empty rounded card with a ghost ``?'' \\
+    \texttt{graybox}\texttt{[tcb opts]}         & rounded, centred box for formulas and definitions \\
+    \texttt{code}\texttt{[listing opts]}        & Python listing in a gray box, tagged with \cs{codetag} \\
+    \cs{partframe}\texttt{\{kicker\}\{title\}\{file\}} & full section-divider frame \\
+    \cs{coltitle}\texttt{\{title\}\{subtitle\}} & frame title typeset inside a column \\
+    \cs{cornerlogo}\texttt{[h]\{file\}}         & logo pinned bottom-right (default height 8\,mm) \\
+    \cs{emo}\texttt{\{name\}}                   & text-sized Twemoji, e.g.\ \cs{emo}\texttt{\{beer mug\}} \emo{beer mug} \\
+    \cs{light}, \cs{xlight}, \cs{heavy}         & Inter weight switches \\
+  \end{tabular}
+\end{frame}
+
+\begin{frame}[fragile]{Building blocks}{Cards and placeholders}
+  \begin{columns}[T]  % T: align box tops, not baselines
+    \column{.5\textwidth}
+\begin{snippet}
+% image with 3mm rounded corners
+\card[height=40mm]{tile-azure}
+% stand-in while the image is missing
+\placeholder{26mm}{40mm}
+\end{snippet}
+      \smallskip\small\light Size it with \cs{includegraphics} keys: \texttt{width}, \texttt{height}, \texttt{trim}\dots
+    \column{.45\textwidth}\centering
+      \card[height=40mm]{tile-azure}\hfill\placeholder{26mm}{40mm}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Building blocks}{\texttt{graybox}}
+  \begin{columns}[T]  % T: align box tops, not baselines
+    \column{.5\textwidth}
+\begin{snippet}
+\begin{graybox}[height=40mm]
+  \textbf{Z-score} \emo{pushpin}\par\medskip
+  {\Large$Z = \dfrac{x-\mu}{\sigma}$}
+  \par\medskip anomaly if $|Z| > k$
+\end{graybox}
+\end{snippet}
+      \small\light Any tcolorbox key works: \texttt{width}, \texttt{height}, \texttt{colback}\dots
+    \column{.45\textwidth}
+      \begin{graybox}[height=40mm]
+        \textbf{Z-score} \emo{pushpin}\par\medskip
+        {\Large$Z = \dfrac{x-\mu}{\sigma}$}\par\medskip
+        anomaly if $|Z| > k$
+      \end{graybox}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Building blocks}{\texttt{code}}
+  \begin{columns}[T]  % T: align box tops, not baselines
+    \column{.5\textwidth}
+\begin{snippet}
+% preamble or frame: words to highlight
+\lstset{emph={[1]fit,predict},  % red
+        emph={[2]model}}         % blue
+
+% in a [fragile] frame, at column 0:
+\begin{code}
+model.fit(train_data)
+pred = model.predict(12)
+\end{code}
+\end{snippet}
+    \column{.45\textwidth}
+      \lstset{emph={[1]fit,predict}, emph={[2]model}}
+\begin{code}
+model.fit(train_data)
+pred = model.predict(12)
+\end{code}
+      \smallskip\small\light Other languages: pass \texttt{[language=bash]} and \cs{renewcommand}\cs{codetag}\texttt{\{.sh\}}.
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Building blocks}{Layout helpers}
+\begin{snippet}
+\partframe{Part 1}{TS Forecasting}{cover}  % own frame: use outside any frame
+
+\begin{frame}[c]\begin{columns}[c]          % title inside a column, beside a tall card
+  \column{.58\textwidth}\coltitle{Why?}{optional subtitle} ...
+  \column{.36\textwidth}\card[height=78mm]{photo}
+\end{columns}
+
+\cornerlogo[18mm]{logo}                        % anywhere in a frame
+Cheers \emo{beer mug}, see \emo{flag: Italy}  % Twemoji names or hex codes, e.g. \emo{1fae0}
+\end{snippet}
+  \cornerlogo{logo}
+\end{frame}
+
+% ===== Part 3: template pages =====
+\partframe{Part 3}{Template\\pages}{cover-rose}
+
+% T3 statement: one big light sentence beside a tall card
+\begin{frame}[c]
+  \begin{columns}[c]
+    \column{.58\textwidth}
+      \coltitle{Why?}{}
+      {\fontsize{13}{16}\selectfont\light Because\\in each \textbf{real-world}\\scenario you can\\think of, we have\\\textbf{time series.}\par}
+    \column{.36\textwidth}\placeholder{52mm}{78mm}
+  \end{columns}
+  \tpl{T3 statement · [c] + \textbackslash coltitle + \textbackslash placeholder}
+\end{frame}
+
+% T4 text + card: bullets on the left, portrait image on the right
+\begin{frame}[c]
+  \begin{columns}[c]
+    \column{.58\textwidth}
+      \coltitle{Why in IoT?}{Industrial examples}
+      Predictive maintenance:
+      \begin{itemize}
+        \item Detect equipment degradation
+        \item Plan maintenance early
+      \end{itemize}
+      Sensor fault detection:
+      \begin{itemize}
+        \item Identify drift or failure
+        \item Real-time alerts
+      \end{itemize}
+    \column{.36\textwidth}\card[height=78mm]{tile-lilac}
+  \end{columns}
+  \tpl{T4 text + card · [c] + \textbackslash coltitle + \textbackslash card}
+\end{frame}
+
+% T5 triptych: three cards, no title
+\begin{frame}[c]
+  \centering\card[width=.31\linewidth]{tile-lilac}\hfill\card[width=.31\linewidth]{tile-azure}\hfill\card[width=.31\linewidth]{tile-rose}
+  \tpl{T5 triptych · [c] + 3 × \textbackslash card[width=.31\textbackslash linewidth]}
+\end{frame}
+
+% T6 definition: one sentence, then a wide formula box centred by \vfill
+\begin{frame}{What is a time series?}
+  A time series is a \textbf{sequence} of points sampled with a certain frequency and indexed in \textbf{time order}.
+  \vfill
+  \begin{graybox}[width=.85\linewidth, height=25mm]
+    \Large$y = \{y_1, y_2, \dots, y_t, \dots, y_T\}, \qquad y_t \in \mathbb{R}^N$
+  \end{graybox}
+  \vfill
+  \tpl{T6 definition · \textbackslash vfill + graybox[width=.85\textbackslash linewidth]}
+\end{frame}
+
+% T7 text + side box: accent subtitle, bullets, tall explanatory box
+\begin{frame}[c]
+  \begin{columns}[c]
+    \column{.5\textwidth}
+      \coltitle{TS forecasting:}{\color{naive}Naive methods}
+      \begin{itemize}
+        \item Moving average
+        \item Exponential smoothing
+      \end{itemize}
+      \vspace{14mm}Very simple but sometimes\\very effective!
+    \column{.45\textwidth}
+      \begin{graybox}[height=80mm]\footnotesize
+        \textbf{Exponential smoothing} \emo{pushpin}\\\textit{also called exponential moving average}\par\medskip
+        Weighted average of past observations with exponentially decreasing weights\par\bigskip
+        {\Large$\hat y_{t+1} = \alpha y_t + (1-\alpha)\,\hat y_t$}\par\medskip
+        $0 < \alpha \le 1$
+      \end{graybox}
+  \end{columns}
+  \tpl{T7 text + side box · \textbackslash coltitle\{\}\{\textbackslash color\{naive\}..\} + graybox[height=80mm]}
+\end{frame}
+
+% T8 figure build-up: overlays swap the caption and the image in place
+\begin{frame}{What is a time series?}
+  A synthetic monthly series.\only<2>{ With its \textbf{\color{stats}trend}.}
+  \par\vspace{2mm}\centering
+  \includegraphics<1>[width=.95\linewidth]{series}%
+  \includegraphics<2>[width=.95\linewidth]{series-trend}
+  \tpl{T8 figure build-up · \textbackslash only<n> + \textbackslash includegraphics<n>}
+\end{frame}
+
+% T9 part divider: \partframe builds the whole frame
+\partframe{Part 2}{TS Anomaly\\Detection}{cover-azure}
+
+% T10 diagram: TikZ boxes in pastel fills, mm grid for easy placement
+\begin{frame}{TS anomaly detection}{A less basic idea}
+  \centering\vspace{2mm}
+  \begin{tikzpicture}[x=1mm, y=1mm, >=Stealth, every path/.style={draw=black!60, thick},
+      box/.style={rounded corners=2mm, minimum width=27mm, align=center, font=\footnotesize, draw=none}]
+    \node[box, fill=lilac, minimum height=42mm] (in) at (0,0) {Input};
+    \node[box, fill=azure, minimum height=16mm] (fm) at (37,13) {Forecasting Model};
+    \node[box, fill=lilac, minimum height=8mm]  (mp) at (37,-3) {Model Prediction};
+    \node[circle, draw, minimum size=9mm] (x) at (37,-16) {};
+    \draw (x.45) -- (x.225) (x.135) -- (x.315);
+    \node[box, fill=rose, minimum height=24mm] (an) at (74,10) {Anomalies};
+    \node[box, fill=azure, minimum height=12mm] (sc) at (74,-16) {Scorer};
+    \draw[->] (in.east |- fm) -- (fm);
+    \draw[->] (fm) -- (mp);
+    \draw[->] (mp) -- (x);
+    \draw[->] (in.east |- x) -- (x);
+    \draw[->] (x) -- (sc);
+    \draw[->] (sc) -- (an);
+  \end{tikzpicture}
+  \tpl{T10 diagram · tikz, fill=lilac/azure/rose}
+\end{frame}
+
+% T11 code: short intro line, listing with highlighted API names
+\begin{frame}[fragile]{Hands-on moment!}
+  In \texttt{sktime}, every forecaster shares the same interface.\par\medskip
+  \lstset{emph={[1]fit,predict,predict_interval,update}, emph={[2]forecaster}}
+\begin{code}[basicstyle=\ttfamily\footnotesize\color{code}]
+forecaster.fit(y_train, fh=fh)       # train the model on a target series
+forecaster.predict(fh)               # forecast future values
+forecaster.predict_interval(fh)      # prediction intervals (if supported)
+forecaster.update(y_new)             # ingest new observations
+\end{code}
+  \renewcommand\codetag{.sh}
+\begin{code}[language=bash]
+pip install sktime
+\end{code}
+  \tpl{T11 code · [fragile] + code + \textbackslash lstset\{emph=..\} + \textbackslash codetag}
+\end{frame}
+
+% T12 text + corner logo: links, emoji bullets, logo bottom-right
+\begin{frame}{Hands-on moment!}
+  Today's examples use \textbf{\texttt{sktime}}: a unified, scikit-learn-like interface
+  for machine learning with time series.\par\medskip
+  For those interested:\par\medskip
+  \emo{backhand index pointing right} \href{https://www.sktime.net}{\underline{\textit{sktime.net}}}\\
+  \emo{backhand index pointing right} \href{https://ctan.org/pkg/beamer}{\underline{\textit{ctan.org/pkg/beamer}}}
+  \cornerlogo{logo}
+  \tpl{T12 text + corner logo · \textbackslash href + \textbackslash emo + \textbackslash cornerlogo}
+\end{frame}
+
+% T13 closing: plain frame laid out like the title page
+\begin{frame}[plain]
+  \vspace*{22mm}\hspace*{5mm}{\fontsize{28}{33}\selectfont\xlight Thank you for\\[1mm]\hspace*{5mm}your attention!\par}
+  \vfill\hspace*{5mm}\begin{minipage}[b]{.5\linewidth}
+    \textbf{Feel free to reach me!} \emo{waving hand}\\\footnotesize\textit{you@example.org}
+  \end{minipage}\hfill\includegraphics[height=12mm]{logo}\hspace*{7mm}\par\vspace*{5mm}
+  \tpl{T13 closing · [plain], \textbackslash xlight 28pt}
+\end{frame}
+
+\end{document}
